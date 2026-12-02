@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArcadeLingua 7-in-1</title>
+  <title>LinguaPulse 60</title>
   <style>
     :root {
-      --bg-main: linear-gradient(135deg, #090d1e 0%, #17153b 48%, #0b3948 100%);
-      --panel: rgba(17, 24, 46, 0.84);
-      --panel-border: rgba(125, 211, 252, 0.22);
-      --tile: rgba(30, 41, 75, 0.92);
-      --neon-blue: #38bdf8;
-      --neon-pink: #f43f5e;
-      --neon-gold: #facc15;
-      --neon-green: #22c55e;
-      --neon-purple: #c084fc;
+      --bg-grad: linear-gradient(135deg, #0f172a 0%, #1e1b4b 48%, #0f766e 100%);
+      --glass: rgba(15, 23, 42, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --surface: rgba(30, 41, 59, 0.88);
+      --primary: #38bdf8;
+      --primary-deep: #0284c7;
+      --accent: #a855f7;
+      --success: #22c55e;
+      --danger: #f43f5e;
+      --warn: #f59e0b;
       --text: #f8fafc;
       --muted: #cbd5e1;
     }
@@ -28,10 +29,10 @@
 
     body {
       min-height: 100vh;
-      background: var(--bg-main);
+      background: var(--bg-grad);
       color: var(--text);
-      overflow-x: hidden;
       position: relative;
+      overflow-x: hidden;
     }
 
     body::before {
@@ -39,13 +40,14 @@
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.22), transparent 40%),
-        radial-gradient(circle at 82% 28%, rgba(192, 132, 252, 0.22), transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(34, 197, 94, 0.16), transparent 48%);
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 75%, rgba(168, 85, 247, 0.22), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.14), transparent 55%);
       pointer-events: none;
       z-index: 0;
     }
 
+    /* Màn mở đầu sạch sẽ, không chữ dài dòng */
     .splash {
       position: relative;
       z-index: 2;
@@ -59,48 +61,48 @@
     }
 
     .splash-orb {
-      width: 120px;
-      height: 120px;
+      width: 118px;
+      height: 118px;
       border-radius: 36px;
-      background: linear-gradient(135deg, #38bdf8, #c084fc, #f43f5e);
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
       color: #fff;
-      font-size: 2.3rem;
+      font-size: 2.35rem;
       font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 38px rgba(56, 189, 248, 0.45);
-      animation: pulseOrb 1.8s ease-in-out infinite;
+      box-shadow: 0 20px 44px rgba(56, 189, 248, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      animation: floaty 2.4s ease-in-out infinite;
     }
 
-    @keyframes pulseOrb {
-      0%, 100% { transform: scale(1) translateY(0); }
-      50% { transform: scale(1.05) translateY(-7px); }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
     }
 
     .btn-start {
-      background: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899);
+      background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      padding: 16px 44px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 16px 42px;
       border-radius: 999px;
-      font-size: 1.18rem;
-      font-weight: 900;
+      font-size: 1.15rem;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 12px 30px rgba(139, 92, 246, 0.45);
-      transition: transform 0.14s ease, filter 0.14s ease;
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn-start:hover {
-      transform: translateY(-2px) scale(1.02);
-      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(139, 92, 246, 0.45);
     }
 
     .app {
       position: relative;
       z-index: 2;
       display: none;
-      max-width: 1020px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 18px 16px 56px;
     }
@@ -115,9 +117,9 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: var(--panel);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--panel-border);
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
       padding: 12px 16px;
       border-radius: 18px;
       margin-bottom: 14px;
@@ -130,7 +132,7 @@
     }
 
     .badge {
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.15);
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: #e0f2fe;
       font-weight: 800;
@@ -139,26 +141,14 @@
       border-radius: 999px;
     }
 
-    .badge.gold {
-      background: rgba(250, 204, 21, 0.16);
-      border-color: rgba(250, 204, 21, 0.45);
-      color: #fef08a;
-    }
-
-    .badge.life {
-      background: rgba(244, 63, 94, 0.16);
-      border-color: rgba(244, 63, 94, 0.45);
-      color: #fecdd3;
-    }
-
     .btn {
       border: none;
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
       color: #fff;
       padding: 10px 16px;
       border-radius: 12px;
-      font-weight: 800;
-      font-size: 0.9rem;
+      font-weight: 700;
+      font-size: 0.92rem;
       cursor: pointer;
       transition: transform 0.14s ease, filter 0.14s ease;
     }
@@ -169,305 +159,106 @@
     }
 
     .btn-soft {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.1);
       color: var(--text);
       border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     .btn-soft:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.18);
     }
 
     .btn-sound {
-      background: linear-gradient(135deg, #10b981, #0284c7);
+      background: linear-gradient(135deg, #14b8a6, #0284c7);
       color: #fff;
     }
 
-    /* Nhóm 4 Trò chơi + 3 Mục học tập */
-    .section-group {
+    /* 5 Mục riêng biệt: Flashcard, 2 Game từ vựng, Ngữ pháp, Sắp xếp */
+    .nav-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(5, 1fr);
       gap: 8px;
       margin-bottom: 16px;
     }
 
-    .games-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    .study-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    @media (max-width: 760px) {
-      .games-row, .study-row {
+    @media (max-width: 780px) {
+      .nav-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    .mode-btn {
-      background: var(--panel);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--panel-border);
+    .nav-tab {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
       color: var(--muted);
       border-radius: 14px;
       padding: 10px 8px;
-      font-weight: 900;
+      font-weight: 800;
       font-size: 0.85rem;
       cursor: pointer;
       transition: 0.14s;
       text-align: center;
     }
 
-    .mode-btn:hover {
-      border-color: var(--neon-blue);
+    .nav-tab:hover {
+      border-color: var(--primary);
       color: #fff;
     }
 
-    .mode-btn.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(192, 132, 252, 0.3));
-      border-color: var(--neon-blue);
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.28));
+      border-color: #38bdf8;
       color: #fff;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
     }
 
-    .mode-btn.done {
+    .nav-tab.done {
       background: rgba(34, 197, 94, 0.2);
       border-color: rgba(74, 222, 128, 0.55);
       color: #bbf7d0;
     }
 
     .card {
-      background: var(--panel);
+      background: var(--glass);
       backdrop-filter: blur(14px);
-      border: 1px solid var(--panel-border);
+      border: 1px solid var(--glass-border);
       border-radius: 22px;
       padding: 24px;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
     }
 
-    .card.shake {
-      animation: shakeCard 0.28s ease;
-    }
-
-    @keyframes shakeCard {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-7px); }
-      75% { transform: translateX(7px); }
-    }
-
-    .head-row {
+    .stage-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .title {
-      font-size: 1.25rem;
+    .stage-title {
+      font-size: 1.24rem;
       font-weight: 900;
+      color: #fff;
     }
 
-    .prog-track {
-      height: 9px;
+    .progress-wrap {
+      height: 10px;
       background: rgba(255, 255, 255, 0.12);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    .prog-fill {
+    .progress-bar {
       height: 100%;
-      background: linear-gradient(90deg, #38bdf8, #c084fc, #22c55e);
-      transition: width 0.22s ease;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #22c55e);
+      transition: width 0.25s ease;
     }
 
-    .rush-meter-wrap {
-      height: 10px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .rush-meter {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, #22c55e, #facc15, #f43f5e);
-      transition: width 0.1s linear;
-    }
-
-    .target-banner {
-      background: linear-gradient(135deg, rgba(30, 41, 75, 0.95), rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 18px;
-      padding: 18px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .meaning-big {
-      font-size: 1.65rem;
-      font-weight: 900;
-      color: #fff;
-      margin-bottom: 6px;
-    }
-
-    .hint-sub {
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.96rem;
-    }
-
-    /* Game 1: Xạ thủ tia chớp */
-    .arena-box {
-      position: relative;
-      min-height: 190px;
-      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.12), rgba(9, 13, 30, 0.85));
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .arena-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 900;
-      font-size: 0.9rem;
-      color: #7dd3fc;
-      margin-bottom: 12px;
-    }
-
-    .bolt-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    @media (max-width: 540px) {
-      .bolt-grid { grid-template-columns: 1fr; }
-    }
-
-    .bolt-btn {
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      color: #fff;
-      border: 2px solid rgba(56, 189, 248, 0.45);
-      border-radius: 15px;
-      padding: 15px 12px;
-      font-size: 1.05rem;
-      font-weight: 900;
-      cursor: pointer;
-      transition: 0.12s;
-    }
-
-    .bolt-btn:hover:not(:disabled) {
-      transform: scale(1.03);
-      border-color: var(--neon-gold);
-      background: linear-gradient(135deg, #1d4ed8, #312e81);
-    }
-
-    /* Game 2: Gỡ bom hẹn giờ */
-    .bomb-box {
-      background: linear-gradient(135deg, rgba(127, 29, 29, 0.45), rgba(30, 27, 75, 0.85));
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .wire-btn {
-      background: rgba(15, 23, 42, 0.9);
-      color: #fff;
-      border: 2px solid #f43f5e;
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 1rem;
-      font-weight: 900;
-      cursor: pointer;
-      text-align: left;
-      transition: 0.12s;
-    }
-
-    .wire-btn:hover:not(:disabled) {
-      border-color: #facc15;
-      transform: translateY(-2px);
-    }
-
-    /* Game 3: Đua tên lửa */
-    .space-track {
-      position: relative;
-      height: 76px;
-      background: linear-gradient(90deg, rgba(14, 165, 233, 0.18), rgba(168, 85, 247, 0.25), rgba(34, 197, 94, 0.25));
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      border-radius: 16px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      padding: 0 16px;
-      overflow: hidden;
-    }
-
-    .rocket-ship {
-      position: absolute;
-      font-size: 1.7rem;
-      transition: left 0.3s ease;
-    }
-
-    .finish-flag {
-      margin-left: auto;
-      font-size: 1.4rem;
-    }
-
-    /* Game 4: Bắt sóng âm thanh */
-    .wave-panel {
-      background: linear-gradient(135deg, rgba(6, 78, 59, 0.65), rgba(15, 23, 42, 0.9));
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 6px;
-      height: 36px;
-    }
-
-    .bar {
-      width: 7px;
-      border-radius: 999px;
-      background: #34d399;
-      animation: eq 0.85s ease-in-out infinite;
-    }
-
-    .bar:nth-child(1) { height: 45%; animation-delay: 0s; }
-    .bar:nth-child(2) { height: 90%; animation-delay: 0.15s; }
-    .bar:nth-child(3) { height: 60%; animation-delay: 0.3s; }
-    .bar:nth-child(4) { height: 100%; animation-delay: 0.45s; }
-    .bar:nth-child(5) { height: 50%; animation-delay: 0.6s; }
-
-    @keyframes eq {
-      0%, 100% { transform: scaleY(0.5); }
-      50% { transform: scaleY(1.1); }
-    }
-
-    /* Flashcard */
-    .flash-card {
+    /* Thẻ Flashcard nền đẹp có chiều sâu */
+    .flash-surface {
       background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 52%, #0f766e 100%);
       border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 20px;
@@ -479,16 +270,19 @@
       transition: transform 0.16s ease;
     }
 
-    .flash-card:hover { transform: translateY(-2px); }
+    .flash-surface:hover {
+      transform: translateY(-2px);
+    }
 
-    .flash-card.flipped {
+    .flash-surface.flipped {
       background: linear-gradient(135deg, #065f46 0%, #0284c7 55%, #4f46e5 100%);
     }
 
-    .fc-word {
+    .fc-en {
       font-size: 2.2rem;
       font-weight: 900;
       color: #ffffff;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
       margin-bottom: 6px;
     }
 
@@ -498,15 +292,83 @@
       margin-bottom: 10px;
     }
 
-    .fc-meaning {
+    .fc-vi {
       display: inline-block;
-      margin-top: 10px;
+      margin-top: 8px;
       padding: 8px 18px;
       border-radius: 999px;
       background: rgba(15, 23, 42, 0.45);
       color: #fde047;
       font-weight: 800;
       font-size: 1.15rem;
+    }
+
+    .prompt-box {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .target-text {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .sub-hint {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    /* Game 1: Phá bom từ vựng (có đếm ngược kích thích) */
+    .bomb-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, rgba(244, 63, 94, 0.22), rgba(245, 158, 11, 0.22));
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-weight: 900;
+    }
+
+    .timer-pill {
+      background: #f43f5e;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    /* Game 2: Đuổi bắt từ vựng (băng chuyền từ chạy kích thích) */
+    .chase-track {
+      position: relative;
+      height: 112px;
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.2), rgba(168, 85, 247, 0.25), rgba(20, 184, 166, 0.2));
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .runner-tag {
+      position: absolute;
+      top: 14px;
+      white-space: nowrap;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 1.15rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
+      transition: left 0.08s linear;
     }
 
     .opts {
@@ -516,7 +378,7 @@
     }
 
     .opt {
-      background: var(--tile);
+      background: var(--surface);
       color: #fff;
       border: 2px solid rgba(148, 163, 184, 0.28);
       border-radius: 14px;
@@ -525,31 +387,31 @@
       font-weight: 800;
       text-align: left;
       cursor: pointer;
-      transition: 0.13s;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
 
     .opt:hover:not(:disabled) {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.18);
       transform: translateY(-2px);
-      border-color: var(--neon-purple);
-      background: rgba(139, 92, 246, 0.22);
     }
 
-    .correct {
-      background: rgba(34, 197, 94, 0.3) !important;
-      border-color: #4ade80 !important;
-      color: #dcfce7 !important;
+    .opt.correct {
+      background: rgba(34, 197, 94, 0.28);
+      border-color: #4ade80;
+      color: #dcfce7;
     }
 
-    .wrong {
-      background: rgba(244, 63, 94, 0.3) !important;
-      border-color: #fb7185 !important;
-      color: #ffe4e6 !important;
+    .opt.wrong {
+      background: rgba(244, 63, 94, 0.28);
+      border-color: #fb7185;
+      color: #ffe4e6;
     }
 
-    /* Sắp xếp câu */
-    .sent-slot {
-      min-height: 54px;
-      background: rgba(9, 13, 30, 0.72);
+    /* Sắp xếp ngữ pháp */
+    .sent-box {
+      min-height: 56px;
+      background: rgba(15, 23, 42, 0.65);
       border: 2px dashed rgba(56, 189, 248, 0.55);
       border-radius: 14px;
       padding: 12px 16px;
@@ -559,7 +421,7 @@
       color: #7dd3fc;
     }
 
-    .chip-row {
+    .chip-bank {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -567,14 +429,18 @@
     }
 
     .chip {
-      border: 2px solid rgba(192, 132, 252, 0.5);
-      background: rgba(192, 132, 252, 0.16);
+      border: 2px solid rgba(168, 85, 247, 0.5);
+      background: rgba(168, 85, 247, 0.16);
       color: #f3e8ff;
       border-radius: 12px;
       padding: 9px 14px;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       cursor: pointer;
+    }
+
+    .chip:hover:not(:disabled) {
+      background: rgba(168, 85, 247, 0.3);
     }
 
     .chip:disabled {
@@ -582,29 +448,30 @@
       cursor: not-allowed;
     }
 
-    .feedback {
+    .msg {
       margin-top: 14px;
       min-height: 26px;
-      font-weight: 900;
+      font-weight: 800;
     }
 
     .ok { color: #4ade80; }
     .err { color: #fb7185; }
 
-    .done-screen {
+    .done-box {
       text-align: center;
       padding: 24px 12px;
     }
 
-    .done-pts {
+    .done-num {
       font-size: 2.1rem;
       font-weight: 900;
-      color: var(--neon-gold);
+      color: #38bdf8;
       margin: 12px 0 20px;
     }
   </style>
 </head>
 <body>
+  <!-- Màn hình vào web sạch sẽ, không chữ dài dòng -->
   <div id="splash" class="splash">
     <div class="splash-orb">60</div>
     <button class="btn-start" onclick="enterApp()">Bắt đầu</button>
@@ -613,27 +480,23 @@
   <div id="app" class="app">
     <div class="topbar">
       <div class="badges">
-        <div class="badge gold">⭐ <span id="hudScore">0</span></div>
-        <div class="badge">⚡ x<span id="hudCombo">1</span></div>
-        <div class="badge life">♥ <span id="hudLives">5</span></div>
-        <div class="badge">🎯 <span id="hudNum">0</span>/60</div>
+        <div class="badge">⭐ <span id="hudScore">0</span></div>
+        <div class="badge">🔥 <span id="hudStreak">0</span></div>
+        <div class="badge">🎯 <span id="hudProgress">0</span>/60</div>
         <div class="badge">🔊 <span id="hudVoice">Auto</span></div>
       </div>
       <div style="display:flex; gap:8px;">
-        <button class="btn btn-soft" onclick="switchMode((state.mode + 1) % 7)">Đổi mục ⇄</button>
+        <button class="btn btn-soft" onclick="switchTab((state.tab + 1) % 5)">Đổi mục ⇄</button>
         <button class="btn btn-soft" onclick="resetAll()">Chơi lại</button>
       </div>
     </div>
 
-    <div class="section-group">
-      <div class="games-row" id="gamesBar"></div>
-      <div class="study-row" id="studyBar"></div>
-    </div>
-
-    <div class="card" id="card"></div>
+    <div class="nav-grid" id="navGrid"></div>
+    <div class="card" id="mainCard"></div>
   </div>
 
   <script>
+    // ==================== ÂM THANH HIỆU ỨNG & PHÁT ÂM ====================
     let audioCtx = null;
     function getAudioCtx() {
       if (!audioCtx) {
@@ -664,31 +527,27 @@
     }
 
     const sfx = {
-      zap() {
-        playTone(920, 0.07, "sawtooth", 0, 0.14);
-        playTone(1320, 0.14, "triangle", 0.06, 0.16);
-      },
       defuse() {
-        playTone(720, 0.08, "triangle", 0, 0.15);
-        playTone(1080, 0.15, "sine", 0.07, 0.17);
+        playTone(740, 0.08, "triangle", 0, 0.16);
+        playTone(1046.5, 0.16, "sine", 0.08, 0.18);
       },
-      rocketBoost() {
-        playTone(360, 0.08, "triangle", 0, 0.14);
-        playTone(620, 0.1, "triangle", 0.06, 0.15);
-        playTone(980, 0.16, "sine", 0.12, 0.17);
+      boom() {
+        playTone(150, 0.16, "sawtooth", 0, 0.18);
+        playTone(95, 0.22, "square", 0.08, 0.14);
       },
-      radarHit() {
-        playTone(780, 0.08, "sine", 0, 0.15);
-        playTone(1170, 0.15, "triangle", 0.07, 0.16);
+      catchPulse() {
+        playTone(587.33, 0.08, "triangle", 0, 0.15);
+        playTone(880, 0.14, "sine", 0.07, 0.17);
       },
-      flip() {
-        playTone(620, 0.07, "sine", 0, 0.12);
+      ok() {
+        playTone(660, 0.08, "triangle", 0, 0.15);
+        playTone(990, 0.16, "sine", 0.08, 0.16);
       },
-      hurt() {
-        playTone(190, 0.15, "sawtooth", 0, 0.15);
-        playTone(125, 0.22, "square", 0.1, 0.12);
+      miss() {
+        playTone(210, 0.14, "sawtooth", 0, 0.11);
+        playTone(150, 0.18, "sawtooth", 0.1, 0.11);
       },
-      clearMode() {
+      stageDone() {
         playTone(523.25, 0.1, "triangle", 0, 0.16);
         playTone(659.25, 0.1, "triangle", 0.1, 0.16);
         playTone(783.99, 0.1, "triangle", 0.2, 0.16);
@@ -722,14 +581,15 @@
         const v = cachedVoice || pickEnglishVoice();
         if (v) utter.voice = v;
         utter.lang = (v && v.lang) || "en-US";
-        utter.rate = 0.94;
-        utter.pitch = 1.05;
+        utter.rate = 0.92;
+        utter.pitch = 1.04;
         window.speechSynthesis.speak(utter);
       } catch (e) {}
     }
 
-    // ==================== 60 CÂU TỪ VỰNG (DỄ -> TRUNG BÌNH -> KHÓ) ====================
+    // ==================== 60 CÂU TỪ VỰNG TỪ DỄ ĐẾN KHÓ ====================
     const VOCAB_60 = [
+      // 1-20: Dễ
       { lvl: "Dễ", en: "habit", ipa: "/ˈhæb.ɪt/", vi: "thói quen", joke: "Lặp lại riết thành bản năng!" },
       { lvl: "Dễ", en: "focus", ipa: "/ˈfəʊ.kəs/", vi: "tập trung", joke: "Bật chế độ không xao nhãng!" },
       { lvl: "Dễ", en: "review", ipa: "/rɪˈvjuː/", vi: "ôn tập", joke: "Ôn sớm đỡ toát mồ hôi sát ngày thi!" },
@@ -751,6 +611,7 @@
       { lvl: "Dễ", en: "challenge", ipa: "/ˈtʃæl.ɪndʒ/", vi: "thử thách", joke: "Vượt qua là lên trình thấy rõ!" },
       { lvl: "Dễ", en: "confident", ipa: "/ˈkɒn.fɪ.dənt/", vi: "tự tin", joke: "Ngẩng cao đầu làm chủ cuộc chơi!" },
 
+      // 21-40: Trung bình
       { lvl: "Trung bình", en: "persevere", ipa: "/ˌpɜː.sɪˈvɪər/", vi: "kiên trì bền bỉ", joke: "Gặp sóng gió vẫn không buông tay!" },
       { lvl: "Trung bình", en: "breakthrough", ipa: "/ˈbreɪk.θruː/", vi: "bứt phá", joke: "Một bước nhảy vọt làm ai cũng ngỡ ngàng!" },
       { lvl: "Trung bình", en: "adaptable", ipa: "/əˈdæp.tə.bəl/", vi: "dễ thích nghi", joke: "Đổi gió kiểu gì cũng bắt nhịp nhanh!" },
@@ -772,6 +633,7 @@
       { lvl: "Trung bình", en: "accountable", ipa: "/əˈkaʊn.tə.bəl/", vi: "chịu trách nhiệm", joke: "Dám làm dám nhận cực chuẩn!" },
       { lvl: "Trung bình", en: "mastery", ipa: "/ˈmɑː.stər.i/", vi: "sự thành thạo", joke: "Làm chủ trọn vẹn kỹ năng!" },
 
+      // 41-60: Khó
       { lvl: "Khó", en: "ambiguous", ipa: "/æmˈbɪɡ.ju.əs/", vi: "mơ hồ, đa nghĩa", joke: "Nói kiểu này dễ gây hiểu nhầm lắm nha!" },
       { lvl: "Khó", en: "feasible", ipa: "/ˈfiː.zə.bəl/", vi: "khả thi", joke: "Nghe hay thôi chưa đủ, phải làm được mới tính!" },
       { lvl: "Khó", en: "pragmatic", ipa: "/præɡˈmæt.ɪk/", vi: "thực dụng, thực tế", joke: "Nhìn thẳng vào hiệu quả thực tế!" },
@@ -794,8 +656,9 @@
       { lvl: "Khó", en: "ubiquitous", ipa: "/juːˈbɪk.wɪ.təs/", vi: "có mặt khắp nơi", joke: "Đi đâu cũng gặp, quen thuộc vô cùng!" }
     ];
 
-    // ==================== 60 CÂU NGỮ PHÁP & SẮP XẾP CÂU ====================
+    // ==================== 60 CÂU NGỮ PHÁP & SẮP XẾP TỪ DỄ ĐẾN KHÓ ====================
     const GRAMMAR_60 = [
+      // 1-20: Dễ
       { lvl: "Dễ", q: "She ___ English every morning before class.", opts: ["studies", "study", "studied", "studying"], ans: 0, words: ["She", "studies", "English", "every", "morning."] },
       { lvl: "Dễ", q: "They ___ a new vocabulary list yesterday.", opts: ["made", "make", "makes", "making"], ans: 0, words: ["They", "made", "a", "new", "list", "yesterday."] },
       { lvl: "Dễ", q: "We have lived here ___ three years.", opts: ["for", "since", "at", "by"], ans: 0, words: ["We", "have", "lived", "here", "for", "three", "years."] },
@@ -817,6 +680,7 @@
       { lvl: "Dễ", q: "She spoke ___ so everyone understood.", opts: ["clearly", "clear", "clearness", "clearest"], ans: 0, words: ["She", "spoke", "clearly", "during", "the", "talk."] },
       { lvl: "Dễ", q: "Let's ___ a break for five minutes.", opts: ["take", "make", "do", "get"], ans: 0, words: ["Let", "us", "take", "a", "short", "break", "now."] },
 
+      // 21-40: Trung bình
       { lvl: "Trung bình", q: "By the time you arrive, we ___ the slides.", opts: ["will have finished", "finish", "finished", "are finishing"], ans: 0, words: ["We", "will", "have", "finished", "before", "noon."] },
       { lvl: "Trung bình", q: "If I ___ more time, I would join the club.", opts: ["had", "have", "will have", "am having"], ans: 0, words: ["If", "I", "had", "time,", "I", "would", "help."] },
       { lvl: "Trung bình", q: "She acts as if she ___ everything.", opts: ["knew", "knows", "will know", "knowing"], ans: 0, words: ["She", "acts", "as", "if", "she", "knew", "it."] },
@@ -838,6 +702,7 @@
       { lvl: "Trung bình", q: "She is used ___ waking up at 5:30 AM.", opts: ["to", "for", "with", "at"], ans: 0, words: ["She", "is", "used", "to", "waking", "up", "early."] },
       { lvl: "Trung bình", q: "We must ___ up with a better idea.", opts: ["come", "go", "take", "bring"], ans: 0, words: ["We", "must", "come", "up", "with", "ideas."] },
 
+      // 41-60: Khó
       { lvl: "Khó", q: "Had I known earlier, I ___ differently.", opts: ["would have acted", "will act", "act", "am acting"], ans: 0, words: ["Had", "I", "known,", "I", "would", "have", "acted."] },
       { lvl: "Khó", q: "Not only ___ fast, but she also writes cleanly.", opts: ["does she type", "she types", "did she typed", "she type"], ans: 0, words: ["Not", "only", "does", "she", "speak,", "she", "writes."] },
       { lvl: "Khó", q: "Rarely ___ such a clear explanation.", opts: ["have I heard", "I have heard", "did I heard", "I heard"], ans: 0, words: ["Rarely", "have", "we", "seen", "such", "focus."] },
@@ -860,37 +725,41 @@
       { lvl: "Khó", q: "Without your support, we ___ through this.", opts: ["couldn't have gotten", "can't get", "won't get", "didn't get"], ans: 0, words: ["Without", "help,", "we", "could", "not", "finish", "early."] }
     ];
 
-    // 4 Trò chơi (0..3) + 3 Mục học tập (4..6)
-    const ALL_MODES = [
-      { id: 0, group: "game", name: "⚡ Tia chớp" },
-      { id: 1, group: "game", name: "💣 Gỡ bom" },
-      { id: 2, group: "game", name: "🚀 Đua tên lửa" },
-      { id: 3, group: "game", name: "🎧 Bắt sóng" },
-      { id: 4, group: "study", name: "🃏 Flashcard" },
-      { id: 5, group: "study", name: "📝 Ngữ pháp" },
-      { id: 6, group: "study", name: "🧩 Sắp xếp câu" }
+    // 5 Mục:
+    // 0: Flashcard (60 từ)
+    // 1: Game từ vựng 1 — Phá bom đếm ngược (60 câu)
+    // 2: Game từ vựng 2 — Đuổi bắt từ chạy (60 câu)
+    // 3: Ngữ pháp (60 câu)
+    // 4: Sắp xếp câu (60 câu)
+    const TABS = [
+      { id: 0, label: "🃏 Flashcard", total: 60 },
+      { id: 1, label: "💣 Phá bom", total: 60 },
+      { id: 2, label: "⚡ Đuổi bắt", total: 60 },
+      { id: 3, label: "📝 Ngữ pháp", total: 60 },
+      { id: 4, label: "🧩 Sắp xếp", total: 60 }
     ];
 
     let state = {
       score: 0,
-      combo: 1,
-      lives: 5,
-      mode: 0,
-      idx: [0, 0, 0, 0, 0, 0, 0],
-      done: [false, false, false, false, false, false, false],
+      streak: 0,
+      tab: 0,
+      idx: [0, 0, 0, 0, 0],
+      done: [false, false, false, false, false],
       fcFlipped: false,
       locked: false
     };
 
-    let currentChoices = [];
-    let pickedWords = [];
-    let rushInterval = null;
-    let rushPct = 100;
-    let shuffleInterval = null;
+    let currentOpts = [];
+    let pickedChips = [];
+    let bombTimer = null;
+    let bombSec = 8;
+    let chaseInterval = null;
+    let chasePos = 10;
+    let chaseDir = 1;
 
-    function stopLoops() {
-      if (rushInterval) { clearInterval(rushInterval); rushInterval = null; }
-      if (shuffleInterval) { clearInterval(shuffleInterval); shuffleInterval = null; }
+    function clearTimers() {
+      if (bombTimer) { clearInterval(bombTimer); bombTimer = null; }
+      if (chaseInterval) { clearInterval(chaseInterval); chaseInterval = null; }
     }
 
     function enterApp() {
@@ -902,83 +771,69 @@
     }
 
     function resetAll() {
-      stopLoops();
+      clearTimers();
       state = {
         score: 0,
-        combo: 1,
-        lives: 5,
-        mode: 0,
-        idx: [0, 0, 0, 0, 0, 0, 0],
-        done: [false, false, false, false, false, false, false],
+        streak: 0,
+        tab: 0,
+        idx: [0, 0, 0, 0, 0],
+        done: [false, false, false, false, false],
         fcFlipped: false,
         locked: false
       };
       renderAll();
     }
 
-    function switchMode(m) {
-      stopLoops();
-      state.mode = m;
+    function switchTab(t) {
+      clearTimers();
+      state.tab = t;
       state.locked = false;
       renderAll();
     }
 
-    function makeVocabChoices(target) {
-      const others = VOCAB_60.filter(x => x.en !== target.en);
-      const picked = [...others].sort(() => Math.random() - 0.5).slice(0, 3);
+    function buildVocabChoices(target) {
+      const pool = VOCAB_60.filter(x => x.en !== target.en);
+      const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
       return [target, ...picked].sort(() => Math.random() - 0.5);
     }
 
-    function renderHudAndModes() {
-      const m = state.mode;
-      const curCount = state.done[m] ? 60 : state.idx[m];
+    function renderHudAndTabs() {
+      const t = state.tab;
+      const count = state.done[t] ? 60 : state.idx[t];
       document.getElementById("hudScore").textContent = state.score;
-      document.getElementById("hudCombo").textContent = state.combo;
-      document.getElementById("hudLives").textContent = state.lives;
-      document.getElementById("hudNum").textContent = curCount;
+      document.getElementById("hudStreak").textContent = state.streak;
+      document.getElementById("hudProgress").textContent = count;
 
-      const gBar = document.getElementById("gamesBar");
-      const sBar = document.getElementById("studyBar");
-      gBar.innerHTML = "";
-      sBar.innerHTML = "";
-
-      ALL_MODES.forEach(item => {
+      const nav = document.getElementById("navGrid");
+      nav.innerHTML = "";
+      TABS.forEach(item => {
         const btn = document.createElement("button");
         const isDone = state.done[item.id];
-        const isActive = m === item.id;
+        const isActive = t === item.id;
         const c = isDone ? 60 : state.idx[item.id];
-        btn.className = "mode-btn" + (isActive ? " active" : "") + (isDone ? " done" : "");
-        btn.textContent = (isDone ? "✓ " : "") + `${item.name} (${c}/60)`;
-        btn.onclick = () => switchMode(item.id);
-        if (item.group === "game") gBar.appendChild(btn);
-        else sBar.appendChild(btn);
+        btn.className = "nav-tab" + (isActive ? " active" : "") + (isDone ? " done" : "");
+        btn.textContent = (isDone ? "✓ " : "") + `${item.label} (${c}/60)`;
+        btn.onclick = () => switchTab(item.id);
+        nav.appendChild(btn);
       });
     }
 
-    function triggerShake() {
-      const card = document.getElementById("card");
-      if (!card) return;
-      card.classList.remove("shake");
-      void card.offsetWidth;
-      card.classList.add("shake");
-    }
-
     function renderAll() {
-      stopLoops();
-      renderHudAndModes();
-      const card = document.getElementById("card");
-      const m = state.mode;
+      clearTimers();
+      renderHudAndTabs();
+      const card = document.getElementById("mainCard");
+      const t = state.tab;
       state.locked = false;
 
-      if (state.done[m]) {
-        const nextM = [0, 1, 2, 3, 4, 5, 6].find(i => !state.done[i]);
-        const nextBtn = nextM !== undefined
-          ? `<button class="btn" onclick="switchMode(${nextM})">Sang mục tiếp theo →</button>`
+      if (state.done[t]) {
+        const nextUnfinished = [0, 1, 2, 3, 4].find(i => !state.done[i]);
+        const nextBtn = nextUnfinished !== undefined
+          ? `<button class="btn" onclick="switchTab(${nextUnfinished})">Sang mục tiếp theo →</button>`
           : "";
         card.innerHTML = `
-          <div class="done-screen">
-            <div class="meaning-big">60 / 60</div>
-            <div class="done-pts">⭐ ${state.score}</div>
+          <div class="done-box">
+            <div class="target-text">60 / 60</div>
+            <div class="done-num">⭐ ${state.score}</div>
             <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
               ${nextBtn}
               <button class="btn btn-soft" onclick="resetAll()">Chơi lại</button>
@@ -988,190 +843,23 @@
         return;
       }
 
-      const qNum = state.idx[m];
-      const pct = Math.round(((qNum + 1) / 60) * 100);
+      const qIdx = state.idx[t];
+      const pct = Math.round(((qIdx + 1) / 60) * 100);
 
-      if (m === 0) {
-        // TRÒ 1: XẠ THỦ TIA CHỚP (bia đảo vị trí + đồng hồ)
-        const item = VOCAB_60[qNum];
-        currentChoices = makeVocabChoices(item);
-        rushPct = 100;
-
+      if (t === 0) {
+        // 1. FLASHCARD NỀN ĐẸP
+        const item = VOCAB_60[qIdx];
         card.innerHTML = `
-          <div class="head-row">
-            <div class="title">⚡ Tia chớp · ${item.lvl}</div>
-            <div class="badge">${qNum + 1}/60</div>
+          <div class="stage-head">
+            <div class="stage-title">🃏 Flashcard · ${item.lvl}</div>
+            <div class="badge">${qIdx + 1}/60</div>
           </div>
-          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
-          <div class="rush-meter-wrap"><div class="rush-meter" id="rushBar" style="width:100%"></div></div>
-          <div class="target-banner">
-            <div class="meaning-big">${item.vi}</div>
-            <div class="hint-sub">${item.joke}</div>
-            <div style="margin-top:10px;">
-              <button class="btn btn-sound" onclick="speakEn('${item.en}')">🔊 Nghe từ</button>
-            </div>
-          </div>
-          <div class="arena-box">
-            <div class="arena-top">
-              <span>🎯 x${state.combo}</span>
-              <span id="clockText">6.5s</span>
-            </div>
-            <div class="bolt-grid" id="boltGrid"></div>
-          </div>
-          <div class="feedback" id="msg"></div>
-        `;
-
-        const paint = () => {
-          const g = document.getElementById("boltGrid");
-          if (!g || state.locked) return;
-          g.innerHTML = currentChoices.map((c, i) => `
-            <button class="bolt-btn" id="b0_${i}" onclick="hitGame0(${i})">⚡ ${c.en}</button>
-          `).join("");
-        };
-        paint();
-
-        shuffleInterval = setInterval(() => {
-          if (state.locked) return;
-          currentChoices = [...currentChoices].sort(() => Math.random() - 0.5);
-          paint();
-        }, 1650);
-
-        const step = qNum < 20 ? 1.5 : qNum < 40 ? 1.95 : 2.45;
-        rushInterval = setInterval(() => {
-          if (state.locked) return;
-          rushPct -= step;
-          const bar = document.getElementById("rushBar");
-          const clk = document.getElementById("clockText");
-          if (bar) bar.style.width = Math.max(0, rushPct) + "%";
-          if (clk) clk.textContent = Math.max(0, rushPct / 15.5).toFixed(1) + "s";
-          if (rushPct <= 0) onWrongOrTimeout(`⏱ ${item.en} = ${item.vi}`);
-        }, 100);
-      } else if (m === 1) {
-        // TRÒ 2: GỠ BOM HẸN GIỜ
-        const item = VOCAB_60[qNum];
-        currentChoices = makeVocabChoices(item);
-        rushPct = 100;
-
-        card.innerHTML = `
-          <div class="head-row">
-            <div class="title">💣 Gỡ bom · ${item.lvl}</div>
-            <div class="badge">${qNum + 1}/60</div>
-          </div>
-          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
-          <div class="rush-meter-wrap"><div class="rush-meter" id="rushBar" style="width:100%"></div></div>
-          <div class="bomb-box">
-            <div class="arena-top" style="color:#fda4af;">
-              <span>💣 ${item.vi}</span>
-              <span id="clockText">7.0s</span>
-            </div>
-            <div class="hint-sub" style="margin-bottom:12px;">${item.joke}</div>
-            <button class="btn btn-sound" onclick="speakEn('${item.en}')">🔊 Nghe từ</button>
-          </div>
-          <div class="opts">
-            ${currentChoices.map((c, i) => `
-              <button class="wire-btn" id="b1_${i}" onclick="hitGame1(${i})">🧨 ${c.en}</button>
-            `).join("")}
-          </div>
-          <div class="feedback" id="msg"></div>
-        `;
-
-        const step = qNum < 20 ? 1.4 : qNum < 40 ? 1.85 : 2.3;
-        rushInterval = setInterval(() => {
-          if (state.locked) return;
-          rushPct -= step;
-          const bar = document.getElementById("rushBar");
-          const clk = document.getElementById("clockText");
-          if (bar) bar.style.width = Math.max(0, rushPct) + "%";
-          if (clk) clk.textContent = Math.max(0, rushPct / 14.2).toFixed(1) + "s";
-          if (rushPct <= 0) onWrongOrTimeout(`💥 ${item.en} = ${item.vi}`);
-        }, 100);
-      } else if (m === 2) {
-        // TRÒ 3: ĐUA TÊN LỬA
-        const item = VOCAB_60[qNum];
-        currentChoices = makeVocabChoices(item);
-        const shipLeft = Math.min(82, Math.round((qNum / 60) * 82));
-
-        card.innerHTML = `
-          <div class="head-row">
-            <div class="title">🚀 Đua tên lửa · ${item.lvl}</div>
-            <div class="badge">${qNum + 1}/60</div>
-          </div>
-          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
-          <div class="space-track">
-            <div class="rocket-ship" style="left:${shipLeft}%;">🚀</div>
-            <div class="finish-flag">🪐</div>
-          </div>
-          <div class="target-banner">
-            <div class="meaning-big">${item.vi}</div>
-            <div class="hint-sub">${item.joke}</div>
-            <div style="margin-top:10px;">
-              <button class="btn btn-sound" onclick="speakEn('${item.en}')">🔊 Nghe từ</button>
-            </div>
-          </div>
-          <div class="opts">
-            ${currentChoices.map((c, i) => `
-              <button class="opt" id="b2_${i}" onclick="hitGame2(${i})">🚀 ${c.en}</button>
-            `).join("")}
-          </div>
-          <div class="feedback" id="msg"></div>
-        `;
-      } else if (m === 3) {
-        // TRÒ 4: BẮT SÓNG ÂM THANH
-        const item = VOCAB_60[qNum];
-        currentChoices = makeVocabChoices(item);
-        rushPct = 100;
-
-        card.innerHTML = `
-          <div class="head-row">
-            <div class="title">🎧 Bắt sóng · ${item.lvl}</div>
-            <div class="badge">${qNum + 1}/60</div>
-          </div>
-          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
-          <div class="rush-meter-wrap"><div class="rush-meter" id="rushBar" style="width:100%"></div></div>
-          <div class="wave-panel">
-            <div>
-              <div style="font-weight:900; font-size:1.1rem; color:#6ee7b7;">📡 FM ${(92 + (qNum % 15) * 0.7).toFixed(1)} MHz</div>
-              <div class="hint-sub" style="margin-top:4px;">${item.joke}</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:14px;">
-              <div class="bars">
-                <div class="bar"></div><div class="bar"></div><div class="bar"></div>
-                <div class="bar"></div><div class="bar"></div>
-              </div>
-              <button class="btn btn-sound" onclick="speakEn('${item.en}')">🔊 Phát lại</button>
-            </div>
-          </div>
-          <div class="opts">
-            ${currentChoices.map((c, i) => `
-              <button class="opt" id="b3_${i}" onclick="hitGame3(${i})">🎧 ${c.en} — ${c.vi}</button>
-            `).join("")}
-          </div>
-          <div class="feedback" id="msg"></div>
-        `;
-        speakEn(item.en);
-
-        const step = qNum < 20 ? 1.25 : qNum < 40 ? 1.65 : 2.1;
-        rushInterval = setInterval(() => {
-          if (state.locked) return;
-          rushPct -= step;
-          const bar = document.getElementById("rushBar");
-          if (bar) bar.style.width = Math.max(0, rushPct) + "%";
-          if (rushPct <= 0) onWrongOrTimeout(`📡 ${item.en} = ${item.vi}`);
-        }, 100);
-      } else if (m === 4) {
-        // MỤC 5: FLASHCARD (giữ nguyên)
-        const item = VOCAB_60[qNum];
-        card.innerHTML = `
-          <div class="head-row">
-            <div class="title">🃏 Flashcard · ${item.lvl}</div>
-            <div class="badge">${qNum + 1}/60</div>
-          </div>
-          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
-          <div class="flash-card ${state.fcFlipped ? "flipped" : ""}" onclick="flipFlash()">
-            <div class="fc-word">${item.en}</div>
+          <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+          <div class="flash-surface ${state.fcFlipped ? "flipped" : ""}" onclick="flipFlash()">
+            <div class="fc-en">${item.en}</div>
             <div class="fc-ipa">${item.ipa}</div>
-            <div class="hint-sub">${item.joke}</div>
-            ${state.fcFlipped ? `<div class="fc-meaning">${item.vi}</div>` : ""}
+            <div class="sub-hint">${item.joke}</div>
+            ${state.fcFlipped ? `<div class="fc-vi">${item.vi}</div>` : ""}
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button class="btn btn-sound" onclick="speakEn('${item.en}')">🔊 Nghe phát âm</button>
@@ -1181,252 +869,293 @@
           </div>
         `;
         speakEn(item.en);
-      } else if (m === 5) {
-        // MỤC 6: NGỮ PHÁP (giữ nguyên)
-        const gItem = GRAMMAR_60[qNum];
-        const rightAns = gItem.opts[gItem.ans];
-        currentChoices = [...gItem.opts].sort(() => Math.random() - 0.5);
+      } else if (t === 1) {
+        // 2. GAME TỪ VỰNG 1: PHÁ BOM ĐẾM NGƯỢC
+        const item = VOCAB_60[qIdx];
+        currentOpts = buildVocabChoices(item);
+        bombSec = qIdx < 20 ? 9 : qIdx < 40 ? 7 : 6;
         card.innerHTML = `
-          <div class="head-row">
-            <div class="title">📝 Ngữ pháp · ${gItem.lvl}</div>
-            <div class="badge">${qNum + 1}/60</div>
+          <div class="stage-head">
+            <div class="stage-title">💣 Phá bom · ${item.lvl}</div>
+            <div class="badge">${qIdx + 1}/60</div>
           </div>
-          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
-          <div class="target-banner">
-            <div class="meaning-big" style="font-size:1.35rem;">${gItem.q}</div>
+          <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+          <div class="bomb-hud">
+            <span>🎯 ${item.vi}</span>
+            <span class="timer-pill" id="bombTimer">⏱ ${bombSec}s</span>
+          </div>
+          <div class="prompt-box" style="padding:14px; margin-bottom:14px;">
+            <div class="sub-hint">${item.joke}</div>
+            <div style="margin-top:10px;">
+              <button class="btn btn-sound" onclick="speakEn('${item.en}')">🔊 Nghe từ</button>
+            </div>
+          </div>
+          <div class="opts">
+            ${currentOpts.map((op, i) => `
+              <button class="opt" id="bop_${i}" onclick="answerBomb(${i})">🧨 ${op.en}</button>
+            `).join("")}
+          </div>
+          <div class="msg" id="msg"></div>
+        `;
+        bombTimer = setInterval(() => {
+          if (state.locked) return;
+          bombSec -= 1;
+          const el = document.getElementById("bombTimer");
+          if (el) el.textContent = `⏱ ${Math.max(0, bombSec)}s`;
+          if (bombSec <= 0) {
+            clearTimers();
+            sfx.boom();
+            state.streak = 0;
+            const msg = document.getElementById("msg");
+            if (msg) {
+              msg.className = "msg err";
+              msg.textContent = `💥 ${item.en} = ${item.vi}`;
+            }
+            advanceTabItem(0);
+          }
+        }, 1000);
+      } else if (t === 2) {
+        // 3. GAME TỪ VỰNG 2: ĐUỔI BẮT TỪ CHẠY
+        const item = VOCAB_60[qIdx];
+        currentOpts = buildVocabChoices(item);
+        chasePos = 8;
+        chaseDir = 1;
+        card.innerHTML = `
+          <div class="stage-head">
+            <div class="stage-title">⚡ Đuổi bắt · ${item.lvl}</div>
+            <div class="badge">${qIdx + 1}/60</div>
+          </div>
+          <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+          <div class="chase-track">
+            <div class="runner-tag" id="runnerTag" style="left:8%;">⚡ ${item.vi}</div>
+          </div>
+          <div class="prompt-box" style="padding:12px; margin-bottom:14px;">
+            <div class="sub-hint">${item.joke}</div>
+            <div style="margin-top:10px;">
+              <button class="btn btn-sound" onclick="speakEn('${item.en}')">🔊 Nghe từ</button>
+            </div>
+          </div>
+          <div class="opts">
+            ${currentOpts.map((op, i) => `
+              <button class="opt" id="cop_${i}" onclick="answerChase(${i})">🎯 ${op.en}</button>
+            `).join("")}
+          </div>
+          <div class="msg" id="msg"></div>
+        `;
+        const speed = qIdx < 20 ? 1.4 : qIdx < 40 ? 2.1 : 2.8;
+        chaseInterval = setInterval(() => {
+          if (state.locked) return;
+          chasePos += speed * chaseDir;
+          if (chasePos > 62) { chasePos = 62; chaseDir = -1; }
+          if (chasePos < 4) { chasePos = 4; chaseDir = 1; }
+          const tag = document.getElementById("runnerTag");
+          if (tag) tag.style.left = chasePos + "%";
+        }, 40);
+      } else if (t === 3) {
+        // 4. NGỮ PHÁP (60 câu)
+        const gItem = GRAMMAR_60[qIdx];
+        const rightAns = gItem.opts[gItem.ans];
+        currentOpts = [...gItem.opts].sort(() => Math.random() - 0.5);
+        card.innerHTML = `
+          <div class="stage-head">
+            <div class="stage-title">📝 Ngữ pháp · ${gItem.lvl}</div>
+            <div class="badge">${qIdx + 1}/60</div>
+          </div>
+          <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+          <div class="prompt-box">
+            <div class="target-text">${gItem.q}</div>
             <div style="margin-top:10px;">
               <button class="btn btn-sound" onclick="speakEn('${gItem.words.join(" ").replace(/'/g, "\\'")}')">🔊 Nghe câu chuẩn</button>
             </div>
           </div>
           <div class="opts">
-            ${currentChoices.map((op, i) => `
-              <button class="opt" id="gopt_${i}" onclick="hitGrammarOpt(${i}, '${rightAns.replace(/'/g, "\\'")}')">${op}</button>
+            ${currentOpts.map((op, i) => `
+              <button class="opt" id="gop_${i}" onclick="answerGrammar(${i}, '${rightAns.replace(/'/g, "\\'")}')">${op}</button>
             `).join("")}
           </div>
-          <div class="feedback" id="msg"></div>
+          <div class="msg" id="msg"></div>
         `;
-      } else {
-        // MỤC 7: SẮP XẾP CÂU (giữ nguyên)
-        const gItem = GRAMMAR_60[qNum];
-        pickedWords = [];
+      } else if (t === 4) {
+        // 5. SẮP XẾP CÂU (60 câu)
+        const gItem = GRAMMAR_60[qIdx];
+        pickedChips = [];
         const shuffled = [...gItem.words].sort(() => Math.random() - 0.5);
         card.innerHTML = `
-          <div class="head-row">
-            <div class="title">🧩 Sắp xếp câu · ${gItem.lvl}</div>
-            <div class="badge">${qNum + 1}/60</div>
+          <div class="stage-head">
+            <div class="stage-title">🧩 Sắp xếp · ${gItem.lvl}</div>
+            <div class="badge">${qIdx + 1}/60</div>
           </div>
-          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
-          <div class="target-banner">
-            <div class="meaning-big" style="font-size:1.3rem;">${gItem.words.length} từ</div>
+          <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+          <div class="prompt-box" style="padding:14px; margin-bottom:14px;">
+            <div class="target-text" style="font-size:1.25rem;">${gItem.words.length} từ</div>
             <div style="margin-top:10px;">
               <button class="btn btn-sound" onclick="speakEn('${gItem.words.join(" ").replace(/'/g, "\\'")}')">🔊 Nghe câu mẫu</button>
             </div>
           </div>
-          <div class="sent-slot" id="sentSlot"></div>
-          <div class="chip-row">
+          <div class="sent-box" id="sentBox"></div>
+          <div class="chip-bank">
             ${shuffled.map(w => `
-              <button class="chip" onclick="pickGrammarWord('${w.replace(/'/g, "\\'")}', this)">${w}</button>
+              <button class="chip" onclick="pickChip('${w.replace(/'/g, "\\'")}', this)">${w}</button>
             `).join("")}
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn" onclick="submitGrammarOrder()">Kiểm tra</button>
+            <button class="btn" onclick="checkOrder()">Kiểm tra</button>
             <button class="btn btn-soft" onclick="renderAll()">Xóa lại</button>
           </div>
-          <div class="feedback" id="msg"></div>
+          <div class="msg" id="msg"></div>
         `;
       }
     }
 
     function flipFlash() {
-      sfx.flip();
       state.fcFlipped = !state.fcFlipped;
       renderAll();
     }
 
     function nextFlash() {
       state.fcFlipped = false;
-      if (state.idx[4] + 1 < 60) {
-        state.idx[4] += 1;
+      if (state.idx[0] + 1 < 60) {
+        state.idx[0] += 1;
         state.score += 5;
         renderAll();
       } else {
-        state.idx[4] = 60;
-        state.done[4] = true;
-        sfx.clearMode();
-        const nextM = [0, 1, 2, 3, 5, 6].find(i => !state.done[i]);
-        if (nextM !== undefined) state.mode = nextM;
+        state.idx[0] = 60;
+        state.done[0] = true;
+        sfx.stageDone();
+        const nextT = [1, 2, 3, 4].find(i => !state.done[i]);
+        if (nextT !== undefined) state.tab = nextT;
         renderAll();
       }
     }
 
     function prevFlash() {
       state.fcFlipped = false;
-      if (state.idx[4] > 0) {
-        state.idx[4] -= 1;
+      if (state.idx[0] > 0) {
+        state.idx[0] -= 1;
         renderAll();
       }
     }
 
-    function onCorrect(basePts, textOut, soundKind) {
-      stopLoops();
+    function advanceTabItem(pts) {
+      clearTimers();
       state.locked = true;
-      const gained = basePts * state.combo;
-      state.score += gained;
-      state.combo = Math.min(state.combo + 1, 8);
-      renderHudAndModes();
-
-      if (soundKind === "zap") sfx.zap();
-      else if (soundKind === "defuse") sfx.defuse();
-      else if (soundKind === "rocket") sfx.rocketBoost();
-      else sfx.radarHit();
-
-      const msg = document.getElementById("msg");
-      if (msg) {
-        msg.className = "feedback ok";
-        msg.textContent = `+${gained} · ${textOut}`;
-      }
-
-      const m = state.mode;
-      setTimeout(() => {
-        if (state.idx[m] + 1 < 60) {
-          state.idx[m] += 1;
-          renderAll();
-        } else {
-          state.idx[m] = 60;
-          state.done[m] = true;
-          sfx.clearMode();
-          const nextM = [0, 1, 2, 3, 4, 5, 6].find(i => !state.done[i]);
-          if (nextM !== undefined) state.mode = nextM;
-          renderAll();
-        }
-      }, 680);
-    }
-
-    function onWrongOrTimeout(errText) {
-      stopLoops();
-      state.locked = true;
-      state.combo = 1;
-      state.lives = Math.max(0, state.lives - 1);
-      if (state.lives === 0) state.lives = 5;
-      renderHudAndModes();
-      sfx.hurt();
-      triggerShake();
-
-      const msg = document.getElementById("msg");
-      if (msg) {
-        msg.className = "feedback err";
-        msg.textContent = errText;
-      }
-
-      const m = state.mode;
-      setTimeout(() => {
-        if (state.idx[m] + 1 < 60) {
-          state.idx[m] += 1;
-          renderAll();
-        } else {
-          state.idx[m] = 60;
-          state.done[m] = true;
-          const nextM = [0, 1, 2, 3, 4, 5, 6].find(i => !state.done[i]);
-          if (nextM !== undefined) state.mode = nextM;
-          renderAll();
-        }
-      }, 780);
-    }
-
-    function hitGame0(i) {
-      if (state.locked) return;
-      const target = VOCAB_60[state.idx[0]];
-      const picked = currentChoices[i];
-      const btn = document.getElementById("b0_" + i);
-      if (picked.en === target.en) {
-        if (btn) btn.classList.add("correct");
-        speakEn(target.en);
-        onCorrect(15, `${target.en} (${target.ipa})`, "zap");
+      if (pts > 0) {
+        state.streak += 1;
+        state.score += pts + Math.min(state.streak * 2, 10);
       } else {
-        if (btn) btn.classList.add("wrong");
-        onWrongOrTimeout(`✗ ${picked.en} · Đáp án: ${target.en}`);
+        state.streak = 0;
       }
+      renderHudAndTabs();
+
+      const t = state.tab;
+      setTimeout(() => {
+        if (state.idx[t] + 1 < 60) {
+          state.idx[t] += 1;
+          renderAll();
+        } else {
+          state.idx[t] = 60;
+          state.done[t] = true;
+          sfx.stageDone();
+          const nextT = [0, 1, 2, 3, 4].find(i => !state.done[i]);
+          if (nextT !== undefined) {
+            state.tab = nextT;
+          }
+          renderAll();
+        }
+      }, 720);
     }
 
-    function hitGame1(i) {
+    function answerBomb(i) {
       if (state.locked) return;
       const target = VOCAB_60[state.idx[1]];
-      const picked = currentChoices[i];
-      const btn = document.getElementById("b1_" + i);
+      const picked = currentOpts[i];
+      const btn = document.getElementById("bop_" + i);
+      const msg = document.getElementById("msg");
+
       if (picked.en === target.en) {
-        if (btn) btn.classList.add("correct");
+        btn.classList.add("correct");
+        sfx.defuse();
         speakEn(target.en);
-        onCorrect(15, `${target.en} = ${target.vi}`, "defuse");
+        msg.className = "msg ok";
+        msg.textContent = `🛡️ ${target.en} (${target.ipa})`;
+        advanceTabItem(15);
       } else {
-        if (btn) btn.classList.add("wrong");
-        onWrongOrTimeout(`💥 ${picked.en} · Đáp án: ${target.en}`);
+        btn.classList.add("wrong");
+        sfx.boom();
+        msg.className = "msg err";
+        msg.textContent = `💥 ${picked.en}`;
       }
     }
 
-    function hitGame2(i) {
+    function answerChase(i) {
       if (state.locked) return;
       const target = VOCAB_60[state.idx[2]];
-      const picked = currentChoices[i];
-      const btn = document.getElementById("b2_" + i);
+      const picked = currentOpts[i];
+      const btn = document.getElementById("cop_" + i);
+      const msg = document.getElementById("msg");
+
       if (picked.en === target.en) {
-        if (btn) btn.classList.add("correct");
+        btn.classList.add("correct");
+        sfx.catchPulse();
         speakEn(target.en);
-        onCorrect(15, `${target.en} (${target.ipa})`, "rocket");
+        msg.className = "msg ok";
+        msg.textContent = `⚡ ${target.en} = ${target.vi}`;
+        advanceTabItem(15);
       } else {
-        if (btn) btn.classList.add("wrong");
-        onWrongOrTimeout(`✗ ${picked.en} · Đáp án: ${target.en}`);
+        btn.classList.add("wrong");
+        sfx.miss();
+        msg.className = "msg err";
+        msg.textContent = `✗ ${picked.en}`;
       }
     }
 
-    function hitGame3(i) {
+    function answerGrammar(i, rightAns) {
       if (state.locked) return;
-      const target = VOCAB_60[state.idx[3]];
-      const picked = currentChoices[i];
-      const btn = document.getElementById("b3_" + i);
-      if (picked.en === target.en) {
-        if (btn) btn.classList.add("correct");
-        speakEn(target.en);
-        onCorrect(18, `${target.en} = ${target.vi}`, "radar");
-      } else {
-        if (btn) btn.classList.add("wrong");
-        onWrongOrTimeout(`✗ ${picked.en} · Đáp án: ${target.en}`);
-      }
-    }
+      const gItem = GRAMMAR_60[state.idx[3]];
+      const picked = currentOpts[i];
+      const btn = document.getElementById("gop_" + i);
+      const msg = document.getElementById("msg");
 
-    function hitGrammarOpt(i, rightAns) {
-      if (state.locked) return;
-      const gItem = GRAMMAR_60[state.idx[5]];
-      const picked = currentChoices[i];
-      const btn = document.getElementById("gopt_" + i);
       if (picked === rightAns) {
-        if (btn) btn.classList.add("correct");
+        btn.classList.add("correct");
+        sfx.ok();
         speakEn(gItem.words.join(" "));
-        onCorrect(15, picked, "radar");
+        msg.className = "msg ok";
+        msg.textContent = `✓ ${picked}`;
+        advanceTabItem(15);
       } else {
-        if (btn) btn.classList.add("wrong");
-        onWrongOrTimeout(`✗ ${picked} · Đáp án: ${rightAns}`);
+        btn.classList.add("wrong");
+        sfx.miss();
+        msg.className = "msg err";
+        msg.textContent = `✗ ${picked}`;
       }
     }
 
-    function pickGrammarWord(word, btn) {
+    function pickChip(word, btn) {
       if (state.locked) return;
       btn.disabled = true;
-      pickedWords.push(word);
-      playTone(540 + pickedWords.length * 45, 0.06, "sine", 0, 0.1);
-      const slot = document.getElementById("sentSlot");
-      if (slot) slot.textContent = pickedWords.join(" ");
+      pickedChips.push(word);
+      playTone(540 + pickedChips.length * 40, 0.06, "sine", 0, 0.1);
+      document.getElementById("sentBox").textContent = pickedChips.join(" ");
     }
 
-    function submitGrammarOrder() {
+    function checkOrder() {
       if (state.locked) return;
-      const gItem = GRAMMAR_60[state.idx[6]];
+      const gItem = GRAMMAR_60[state.idx[4]];
       const targetStr = gItem.words.join(" ").toLowerCase();
-      const guessStr = pickedWords.join(" ").toLowerCase();
+      const guessStr = pickedChips.join(" ").toLowerCase();
+      const msg = document.getElementById("msg");
+
       if (guessStr === targetStr) {
+        sfx.ok();
         speakEn(gItem.words.join(" "));
-        onCorrect(20, gItem.words.join(" "), "rocket");
+        msg.className = "msg ok";
+        msg.textContent = `✓ ${gItem.words.join(" ")}`;
+        advanceTabItem(20);
       } else {
-        onWrongOrTimeout(`✗ ${pickedWords.join(" ") || "..."} · ${gItem.words.join(" ")}`);
+        sfx.miss();
+        msg.className = "msg err";
+        msg.textContent = `✗ ${pickedChips.join(" ") || "..."}`;
       }
     }
   </script>
