@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArcadeLingua 7-in-1</title>
+  <style>
+    :root {
+      --bg-main: linear-gradient(135deg, #090d1e 0%, #17153b 48%, #0b3948 100%);
+      --panel: rgba(17, 24, 46, 0.84);
+      --panel-border: rgba(125, 211, 252, 0.22);
+      --tile: rgba(30, 41, 75, 0.92);
+      --neon-blue: #38bdf8;
+      --neon-pink: #f43f5e;
+      --neon-gold: #facc15;
+      --neon-green: #22c55e;
+      --neon-purple: #c084fc;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-main);
+      color: var(--text);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.22), transparent 40%),
+        radial-gradient(circle at 82% 28%, rgba(192, 132, 252, 0.22), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(34, 197, 94, 0.16), transparent 48%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .splash {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 24px;
+    }
+
+    .splash-orb {
+      width: 120px;
+      height: 120px;
+      border-radius: 36px;
+      background: linear-gradient(135deg, #38bdf8, #c084fc, #f43f5e);
+      color: #fff;
+      font-size: 2.3rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 38px rgba(56, 189, 248, 0.45);
+      animation: pulseOrb 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.05) translateY(-7px); }
+    }
+
+    .btn-start {
+      background: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 16px 44px;
+      border-radius: 999px;
+      font-size: 1.18rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(139, 92, 246, 0.45);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-start:hover {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.08);
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      display: none;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 18px 16px 56px;
+    }
+
+    .app.active {
+      display: block;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--panel-border);
+      padding: 12px 16px;
+      border-radius: 18px;
+      margin-bottom: 14px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .badge.gold {
+      background: rgba(250, 204, 21, 0.16);
+      border-color: rgba(250, 204, 21, 0.45);
+      color: #fef08a;
+    }
+
+    .badge.life {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fecdd3;
+    }
+
+    .btn {
+      border: none;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-soft:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-sound {
+      background: linear-gradient(135deg, #10b981, #0284c7);
+      color: #fff;
+    }
+
+    /* Nhóm 4 Trò chơi + 3 Mục học tập */
+    .section-group {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .games-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .study-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 760px) {
+      .games-row, .study-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .mode-btn {
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--panel-border);
+      color: var(--muted);
+      border-radius: 14px;
+      padding: 10px 8px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.14s;
+      text-align: center;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--neon-blue);
+      color: #fff;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(192, 132, 252, 0.3));
+      border-color: var(--neon-blue);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+    }
+
+    .mode-btn.done {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: rgba(74, 222, 128, 0.55);
+      color: #bbf7d0;
+    }
+
+    .card {
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--panel-border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+    }
+
+    .card.shake {
+      animation: shakeCard 0.28s ease;
+    }
+
+    @keyframes shakeCard {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    .head-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .title {
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .prog-track {
+      height: 9px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #c084fc, #22c55e);
+      transition: width 0.22s ease;
+    }
+
+    .rush-meter-wrap {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .rush-meter {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #22c55e, #facc15, #f43f5e);
+      transition: width 0.1s linear;
+    }
+
+    .target-banner {
+      background: linear-gradient(135deg, rgba(30, 41, 75, 0.95), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .meaning-big {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .hint-sub {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    /* Game 1: Xạ thủ tia chớp */
+    .arena-box {
+      position: relative;
+      min-height: 190px;
+      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.12), rgba(9, 13, 30, 0.85));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .arena-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: #7dd3fc;
+      margin-bottom: 12px;
+    }
+
+    .bolt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .bolt-grid { grid-template-columns: 1fr; }
+    }
+
+    .bolt-btn {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #fff;
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      border-radius: 15px;
+      padding: 15px 12px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+
+    .bolt-btn:hover:not(:disabled) {
+      transform: scale(1.03);
+      border-color: var(--neon-gold);
+      background: linear-gradient(135deg, #1d4ed8, #312e81);
+    }
+
+    /* Game 2: Gỡ bom hẹn giờ */
+    .bomb-box {
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.45), rgba(30, 27, 75, 0.85));
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .wire-btn {
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
+      border: 2px solid #f43f5e;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.12s;
+    }
+
+    .wire-btn:hover:not(:disabled) {
+      border-color: #facc15;
+      transform: translateY(-2px);
+    }
+
+    /* Game 3: Đua tên lửa */
+    .space-track {
+      position: relative;
+      height: 76px;
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.18), rgba(168, 85, 247, 0.25), rgba(34, 197, 94, 0.25));
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      overflow: hidden;
+    }
+
+    .rocket-ship {
+      position: absolute;
+      font-size: 1.7rem;
+      transition: left 0.3s ease;
+    }
+
+    .finish-flag {
+      margin-left: auto;
+      font-size: 1.4rem;
+    }
+
+    /* Game 4: Bắt sóng âm thanh */
+    .wave-panel {
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.65), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 36px;
+    }
+
+    .bar {
+      width: 7px;
+      border-radius: 999px;
+      background: #34d399;
+      animation: eq 0.85s ease-in-out infinite;
+    }
+
+    .bar:nth-child(1) { height: 45%; animation-delay: 0s; }
+    .bar:nth-child(2) { height: 90%; animation-delay: 0.15s; }
+    .bar:nth-child(3) { height: 60%; animation-delay: 0.3s; }
+    .bar:nth-child(4) { height: 100%; animation-delay: 0.45s; }
+    .bar:nth-child(5) { height: 50%; animation-delay: 0.6s; }
+
+    @keyframes eq {
+      0%, 100% { transform: scaleY(0.5); }
+      50% { transform: scaleY(1.1); }
+    }
+
+    /* Flashcard */
+    .flash-card {
+      background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 52%, #0f766e 100%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      margin-bottom: 16px;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.16s ease;
+    }
+
+    .flash-card:hover { transform: translateY(-2px); }
+
+    .flash-card.flipped {
+      background: linear-gradient(135deg, #065f46 0%, #0284c7 55%, #4f46e5 100%);
+    }
+
+    .fc-word {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .fc-ipa {
+      color: #e0f2fe;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .fc-meaning {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.45);
+      color: #fde047;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .opt {
+      background: var(--tile);
+      color: #fff;
+      border: 2px solid rgba(148, 163, 184, 0.28);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.13s;
+    }
+
+    .opt:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--neon-purple);
+      background: rgba(139, 92, 246, 0.22);
+    }
+
+    .correct {
+      background: rgba(34, 197, 94, 0.3) !important;
+      border-color: #4ade80 !important;
+      color: #dcfce7 !important;
+    }
+
+    .wrong {
+      background: rgba(244, 63, 94, 0.3) !important;
+      border-color: #fb7185 !important;
+      color: #ffe4e6 !important;
+    }
+
+    /* Sắp xếp câu */
+    .sent-slot {
+      min-height: 54px;
+      background: rgba(9, 13, 30, 0.72);
+      border: 2px dashed rgba(56, 189, 248, 0.55);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #7dd3fc;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      border: 2px solid rgba(192, 132, 252, 0.5);
+      background: rgba(192, 132, 252, 0.16);
+      color: #f3e8ff;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .chip:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      min-height: 26px;
+      font-weight: 900;
+    }
+
+    .ok { color: #4ade80; }
+    .err { color: #fb7185; }
+
+    .done-screen {
+      text-align: center;
+      padding: 24px 12px;
+    }
+
+    .done-pts {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--neon-gold);
+      margin: 12px 0 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="splash" class="splash">
+    <div class="splash-orb">60</div>
+    <button class="btn-start" onclick="enterApp()">Bắt đầu</button>
+  </div>
+
+  <div id="app" class="app">
+    <div class="topbar">
+      <div class="badges">
+        <div class="badge gold">⭐ <span id="hudScore">0</span></div>
+        <div class="badge">⚡ x<span id="hudCombo">1</span></div>
+        <div class="badge life">♥ <span id="hudLives">5</span></div>
+        <div class="badge">🎯 <span id="hudNum">0</span>/60</div>
+        <div class="badge">🔊 <span id="hudVoice">Auto</span></div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-soft" onclick="switchMode((state.mode + 1) % 7)">Đổi mục ⇄</button>
+        <button class="btn btn-soft" onclick="resetAll()">Chơi lại</button>
+      </div>
+    </div>
+
+    <div class="section-group">
+      <div class="games-row" id="gamesBar"></div>
+      <div class="study-row" id="studyBar"></div>
+    </div>
+
+    <div class="card" id="card"></div>
+  </div>
+
+  <script>
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.14, type = "sine", delay = 0, gainPeak = 0.15) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    const sfx = {
+      zap() {
+        playTone(920, 0.07, "sawtooth", 0, 0.14);
+        playTone(1320, 0.14, "triangle", 0.06, 0.16);
+      },
+      defuse() {
+        playTone(720, 0.08, "triangle", 0, 0.15);
+        playTone(1080, 0.15, "sine", 0.07, 0.17);
+      },
+      rocketBoost() {
+        playTone(360, 0.08, "triangle", 0, 0.14);
+        playTone(620, 0.1, "triangle", 0.06, 0.15);
+        playTone(980, 0.16, "sine", 0.12, 0.17);
+      },
+      radarHit() {
+        playTone(780, 0.08, "sine", 0, 0.15);
+        playTone(1170, 0.15, "triangle", 0.07, 0.16);
+      },
+      flip() {
+        playTone(620, 0.07, "sine", 0, 0.12);
+      },
+      hurt() {
+        playTone(190, 0.15, "sawtooth", 0, 0.15);
+        playTone(125, 0.22, "square", 0.1, 0.12);
+      },
+      clearMode() {
+        playTone(523.25, 0.1, "triangle", 0, 0.16);
+        playTone(659.25, 0.1, "triangle", 0.1, 0.16);
+        playTone(783.99, 0.1, "triangle", 0.2, 0.16);
+        playTone(1046.5, 0.28, "sine", 0.3, 0.18);
+      }
+    };
+
+    let cachedVoice = null;
+    function pickEnglishVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      cachedVoice =
+        voices.find(v => /en[-_](US|GB)/i.test(v.lang) && /natural|google|microsoft|samantha/i.test(v.name)) ||
+        voices.find(v => /^en[-_]/i.test(v.lang)) ||
+        null;
+      document.getElementById("hudVoice").textContent = cachedVoice ? cachedVoice.lang : "TTS";
+      return cachedVoice;
+    }
+
+    if ("speechSynthesis" in window) {
+      pickEnglishVoice();
+      window.speechSynthesis.onvoiceschanged = () => pickEnglishVoice();
+    }
+
+    function speakEn(text) {
+      if (!text || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const v = cachedVoice || pickEnglishVoice();
+        if (v) utter.voice = v;
+        utter.lang = (v && v.lang) || "en-US";
+        utter.rate = 0.94;
+        utter.pitch = 1.05;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    // ==================== 60 CÂU TỪ VỰNG (DỄ -> TRUNG BÌNH -> KHÓ) ====================
+    const VOCAB_60 = [
+      { lvl: "Dễ", en: "habit", ipa: "/ˈhæb.ɪt/", vi: "thói quen", joke: "Lặp lại riết thành bản năng!" },
+      { lvl: "Dễ", en: "focus", ipa: "/ˈfəʊ.kəs/", vi: "tập trung", joke: "Bật chế độ không xao nhãng!" },
+      { lvl: "Dễ", en: "review", ipa: "/rɪˈvjuː/", vi: "ôn tập", joke: "Ôn sớm đỡ toát mồ hôi sát ngày thi!" },
+      { lvl: "Dễ", en: "skill", ipa: "/skɪl/", vi: "kỹ năng", joke: "Càng mài càng bén!" },
+      { lvl: "Dễ", en: "goal", ipa: "/ɡəʊl/", vi: "mục tiêu", joke: "Có đích ngắm mới không chạy lòng vòng!" },
+      { lvl: "Dễ", en: "effort", ipa: "/ˈef.ət/", vi: "nỗ lực", joke: "Mỗi giọt mồ hôi đều có giá trị!" },
+      { lvl: "Dễ", en: "deadline", ipa: "/ˈded.laɪn/", vi: "hạn chót", joke: "Con quái vật khiến ai cũng gõ phím nhanh!" },
+      { lvl: "Dễ", en: "project", ipa: "/ˈprɒdʒ.ekt/", vi: "dự án", joke: "Công trình tâm huyết của cả đội!" },
+      { lvl: "Dễ", en: "solution", ipa: "/səˈluː.ʃən/", vi: "giải pháp", joke: "Chìa khóa mở nút thắt khó nhằn!" },
+      { lvl: "Dễ", en: "benefit", ipa: "/ˈben.ɪ.fɪt/", vi: "lợi ích", joke: "Phần thưởng xứng đáng khi làm đúng!" },
+      { lvl: "Dễ", en: "improve", ipa: "/ɪmˈpruːv/", vi: "cải thiện", joke: "Hôm nay xịn hơn hôm qua một chút!" },
+      { lvl: "Dễ", en: "prepare", ipa: "/prɪˈpeər/", vi: "chuẩn bị", joke: "Có chuẩn bị trước thì không sợ bất ngờ!" },
+      { lvl: "Dễ", en: "present", ipa: "/prɪˈzent/", vi: "thuyết trình", joke: "Lên sân khấu nói lưu loát cực ngầu!" },
+      { lvl: "Dễ", en: "result", ipa: "/rɪˈzʌlt/", vi: "kết quả", joke: "Trái ngọt sau chuỗi ngày cày cuốc!" },
+      { lvl: "Dễ", en: "advice", ipa: "/ədˈvaɪs/", vi: "lời khuyên", joke: "Kim chỉ nam hữu ích đúng lúc!" },
+      { lvl: "Dễ", en: "choice", ipa: "/tʃɔɪs/", vi: "sự lựa chọn", joke: "Chọn khôn khéo mở ra đường đi sáng!" },
+      { lvl: "Dễ", en: "success", ipa: "/səkˈses/", vi: "thành công", joke: "Cán đích rực rỡ đầy tự hào!" },
+      { lvl: "Dễ", en: "knowledge", ipa: "/ˈnɒl.ɪdʒ/", vi: "kiến thức", joke: "Kho báu mang đi đâu cũng không nặng!" },
+      { lvl: "Dễ", en: "challenge", ipa: "/ˈtʃæl.ɪndʒ/", vi: "thử thách", joke: "Vượt qua là lên trình thấy rõ!" },
+      { lvl: "Dễ", en: "confident", ipa: "/ˈkɒn.fɪ.dənt/", vi: "tự tin", joke: "Ngẩng cao đầu làm chủ cuộc chơi!" },
+
+      { lvl: "Trung bình", en: "persevere", ipa: "/ˌpɜː.sɪˈvɪər/", vi: "kiên trì bền bỉ", joke: "Gặp sóng gió vẫn không buông tay!" },
+      { lvl: "Trung bình", en: "breakthrough", ipa: "/ˈbreɪk.θruː/", vi: "bứt phá", joke: "Một bước nhảy vọt làm ai cũng ngỡ ngàng!" },
+      { lvl: "Trung bình", en: "adaptable", ipa: "/əˈdæp.tə.bəl/", vi: "dễ thích nghi", joke: "Đổi gió kiểu gì cũng bắt nhịp nhanh!" },
+      { lvl: "Trung bình", en: "insightful", ipa: "/ˈɪn.saɪt.fəl/", vi: "sâu sắc", joke: "Nhìn một thấy mười cực sắc bén!" },
+      { lvl: "Trung bình", en: "ambitious", ipa: "/æmˈbɪʃ.əs/", vi: "hoài bão lớn", joke: "Ngắm tới tầng mây cao chứ không đùa!" },
+      { lvl: "Trung bình", en: "versatile", ipa: "/ˈvɜː.sə.taɪl/", vi: "đa năng", joke: "Vai trò nào cũng cân đẹp!" },
+      { lvl: "Trung bình", en: "resilient", ipa: "/rɪˈzɪl.i.ənt/", vi: "kiên cường phục hồi", joke: "Bật dậy mạnh mẽ sau mọi cú vấp!" },
+      { lvl: "Trung bình", en: "innovative", ipa: "/ˈɪn.ə.veɪ.tɪv/", vi: "đổi mới sáng tạo", joke: "Ý tưởng tươi mới lạ mắt!" },
+      { lvl: "Trung bình", en: "negotiate", ipa: "/nɪˈɡəʊ.ʃi.eɪt/", vi: "đàm phán", joke: "Thương lượng khéo léo win-win!" },
+      { lvl: "Trung bình", en: "prioritize", ipa: "/praɪˈɒr.ə.taɪz/", vi: "ưu tiên", joke: "Việc quan trọng xếp lên hàng đầu!" },
+      { lvl: "Trung bình", en: "efficient", ipa: "/ɪˈfɪʃ.ənt/", vi: "hiệu quả cao", joke: "Ít tốn sức mà ra kết quả đỉnh!" },
+      { lvl: "Trung bình", en: "collaborate", ipa: "/kəˈlæb.ə.reɪt/", vi: "cộng tác", joke: "Đồng lòng một nhịp là xong việc lớn!" },
+      { lvl: "Trung bình", en: "evaluate", ipa: "/ɪˈvæl.ju.eɪt/", vi: "đánh giá", joke: "Soi kỹ từng chi tiết trước khi chốt!" },
+      { lvl: "Trung bình", en: "motivate", ipa: "/ˈməʊ.tɪ.veɪt/", vi: "truyền động lực", joke: "Tiếp lửa năng lượng cho cả đội!" },
+      { lvl: "Trung bình", en: "strategy", ipa: "/ˈstræt.ə.dʒi/", vi: "chiến lược", joke: "Nước cờ tính trước vài bước!" },
+      { lvl: "Trung bình", en: "curiosity", ipa: "/ˌkjʊə.riˈɒs.ə.ti/", vi: "tính tò mò", joke: "Thắc mắc tới cùng để hiểu tận gốc!" },
+      { lvl: "Trung bình", en: "initiative", ipa: "/ɪˈnɪʃ.ə.tɪv/", vi: "chủ động", joke: "Không đợi nhắc mới làm!" },
+      { lvl: "Trung bình", en: "articulate", ipa: "/ɑːˈtɪk.jə.lət/", vi: "diễn đạt rõ ràng", joke: "Nói đâu trúng đó, nghe là hiểu ngay!" },
+      { lvl: "Trung bình", en: "accountable", ipa: "/əˈkaʊn.tə.bəl/", vi: "chịu trách nhiệm", joke: "Dám làm dám nhận cực chuẩn!" },
+      { lvl: "Trung bình", en: "mastery", ipa: "/ˈmɑː.stər.i/", vi: "sự thành thạo", joke: "Làm chủ trọn vẹn kỹ năng!" },
+
+      { lvl: "Khó", en: "ambiguous", ipa: "/æmˈbɪɡ.ju.əs/", vi: "mơ hồ, đa nghĩa", joke: "Nói kiểu này dễ gây hiểu nhầm lắm nha!" },
+      { lvl: "Khó", en: "feasible", ipa: "/ˈfiː.zə.bəl/", vi: "khả thi", joke: "Nghe hay thôi chưa đủ, phải làm được mới tính!" },
+      { lvl: "Khó", en: "pragmatic", ipa: "/præɡˈmæt.ɪk/", vi: "thực dụng, thực tế", joke: "Nhìn thẳng vào hiệu quả thực tế!" },
+      { lvl: "Khó", en: "meticulous", ipa: "/məˈtɪk.jə.ləs/", vi: "tỉ mỉ, chu đáo", joke: "Soi từng dấu phẩy không trượt phát nào!" },
+      { lvl: "Khó", en: "conscientious", ipa: "/ˌkɒn.ʃiˈen.ʃəs/", vi: "tận tâm, có lương tâm nghề nghiệp", joke: "Làm việc bằng cả tâm huyết!" },
+      { lvl: "Khó", en: "unprecedented", ipa: "/ʌnˈpres.ɪ.den.tɪd/", vi: "chưa từng có tiền lệ", joke: "Lần đầu tiên mới thấy trong lịch sử!" },
+      { lvl: "Khó", en: "detrimental", ipa: "/ˌdet.rɪˈmen.təl/", vi: "có hại, bất lợi", joke: "Thức khuya liên tục rất dễ gây hại!" },
+      { lvl: "Khó", en: "lucrative", ipa: "/ˈluː.krə.tɪv/", vi: "sinh lời cao", joke: "Mảng này lợi nhuận cực kỳ hấp dẫn!" },
+      { lvl: "Khó", en: "redundant", ipa: "/rɪˈdʌn.dʌnt/", vi: "dư thừa, không cần thiết", joke: "Cắt bớt phần lặp cho câu gọn gàng!" },
+      { lvl: "Khó", en: "eloquent", ipa: "/ˈel.ə.kwənt/", vi: "hùng biện, lưu loát", joke: "Lập luận trôi chảy cuốn hút người nghe!" },
+      { lvl: "Khó", en: "scrutinize", ipa: "/ˈskruː.tɪ.naɪz/", vi: "xem xét kỹ lưỡng", joke: "Đặt dưới kính hiển vi kiểm tra từng li!" },
+      { lvl: "Khó", en: "exacerbate", ipa: "/ɪɡˈzæs.ə.beɪt/", vi: "làm trầm trọng thêm", joke: "Đừng đổ thêm dầu vào lửa!" },
+      { lvl: "Khó", en: "mitigate", ipa: "/ˈmɪt.ɪ.ɡeɪt/", vi: "giảm nhẹ, xoa dịu", joke: "Hạ nhiệt rủi ro xuống mức thấp nhất!" },
+      { lvl: "Khó", en: "fluctuate", ipa: "/ˈflʌk.tʃu.eɪt/", vi: "dao động", joke: "Lên xuống thất thường như đồ thị giá!" },
+      { lvl: "Khó", en: "consensus", ipa: "/kənˈsen.səs/", vi: "sự đồng thuận chung", joke: "Cả nhóm gật đầu thống nhất một hướng!" },
+      { lvl: "Khó", en: "quintessential", ipa: "/ˌkwɪn.tɪˈsen.ʃəl/", vi: "tinh túy, điển hình nhất", joke: "Chuẩn mực đại diện tiêu biểu nhất!" },
+      { lvl: "Khó", en: "tenacious", ipa: "/təˈneɪ.ʃəs/", vi: "bám trụ, kiên quyết", joke: "Bám mục tiêu chặt như keo!" },
+      { lvl: "Khó", en: "proliferate", ipa: "/prəˈlɪf.ər.eɪt/", vi: "sinh sôi, lan nhanh", joke: "Nhân rộng nhanh chóng trên diện rộng!" },
+      { lvl: "Khó", en: "substantiate", ipa: "/səbˈstæn.ʃi.eɪt/", vi: "chứng minh bằng bằng chứng", joke: "Có số liệu dẫn chứng rõ ràng mới thuyết phục!" },
+      { lvl: "Khó", en: "ubiquitous", ipa: "/juːˈbɪk.wɪ.təs/", vi: "có mặt khắp nơi", joke: "Đi đâu cũng gặp, quen thuộc vô cùng!" }
+    ];
+
+    // ==================== 60 CÂU NGỮ PHÁP & SẮP XẾP CÂU ====================
+    const GRAMMAR_60 = [
+      { lvl: "Dễ", q: "She ___ English every morning before class.", opts: ["studies", "study", "studied", "studying"], ans: 0, words: ["She", "studies", "English", "every", "morning."] },
+      { lvl: "Dễ", q: "They ___ a new vocabulary list yesterday.", opts: ["made", "make", "makes", "making"], ans: 0, words: ["They", "made", "a", "new", "list", "yesterday."] },
+      { lvl: "Dễ", q: "We have lived here ___ three years.", opts: ["for", "since", "at", "by"], ans: 0, words: ["We", "have", "lived", "here", "for", "three", "years."] },
+      { lvl: "Dễ", q: "He has known me ___ 2021.", opts: ["since", "for", "in", "on"], ans: 0, words: ["He", "has", "known", "me", "since", "2021."] },
+      { lvl: "Dễ", q: "If it rains, we ___ indoors.", opts: ["will stay", "stayed", "staying", "would stay"], ans: 0, words: ["We", "will", "stay", "indoors", "if", "it", "rains."] },
+      { lvl: "Dễ", q: "You ___ wear a helmet when riding.", opts: ["must", "needn't", "may", "could"], ans: 0, words: ["You", "must", "wear", "a", "helmet", "today."] },
+      { lvl: "Dễ", q: "This task is ___ than the last one.", opts: ["harder", "more hard", "hardest", "hardly"], ans: 0, words: ["This", "task", "is", "harder", "than", "before."] },
+      { lvl: "Dễ", q: "She enjoys ___ short English stories.", opts: ["reading", "to read", "read", "reads"], ans: 0, words: ["She", "enjoys", "reading", "short", "English", "stories."] },
+      { lvl: "Dễ", q: "I decided ___ earlier for the exam.", opts: ["to wake up", "waking up", "wake up", "woke up"], ans: 0, words: ["I", "decided", "to", "wake", "up", "early."] },
+      { lvl: "Dễ", q: "There are too ___ mistakes in the draft.", opts: ["many", "much", "little", "lot"], ans: 0, words: ["There", "are", "too", "many", "mistakes", "here."] },
+      { lvl: "Dễ", q: "We don't have ___ time left.", opts: ["much", "many", "few", "several"], ans: 0, words: ["We", "do", "not", "have", "much", "time", "left."] },
+      { lvl: "Dễ", q: "The book ___ is on the table is mine.", opts: ["which", "who", "whom", "whose"], ans: 0, words: ["The", "book", "which", "is", "here", "is", "mine."] },
+      { lvl: "Dễ", q: "The student ___ won first prize smiled.", opts: ["who", "which", "whom", "whose"], ans: 0, words: ["The", "student", "who", "won", "smiled", "brightly."] },
+      { lvl: "Dễ", q: "Have you ever ___ sushi?", opts: ["eaten", "ate", "eat", "eating"], ans: 0, words: ["Have", "you", "ever", "eaten", "fresh", "sushi?"] },
+      { lvl: "Dễ", q: "They ___ dinner when I called.", opts: ["were having", "had", "have", "are having"], ans: 0, words: ["They", "were", "having", "dinner", "at", "seven."] },
+      { lvl: "Dễ", q: "He is good ___ solving logic puzzles.", opts: ["at", "in", "on", "to"], ans: 0, words: ["He", "is", "good", "at", "solving", "puzzles."] },
+      { lvl: "Dễ", q: "We are looking forward ___ you.", opts: ["to seeing", "to see", "see", "seeing"], ans: 0, words: ["We", "look", "forward", "to", "seeing", "you", "soon."] },
+      { lvl: "Dễ", q: "The report ___ finished by Friday.", opts: ["will be", "will", "was being", "is"], ans: 0, words: ["The", "report", "will", "be", "finished", "soon."] },
+      { lvl: "Dễ", q: "She spoke ___ so everyone understood.", opts: ["clearly", "clear", "clearness", "clearest"], ans: 0, words: ["She", "spoke", "clearly", "during", "the", "talk."] },
+      { lvl: "Dễ", q: "Let's ___ a break for five minutes.", opts: ["take", "make", "do", "get"], ans: 0, words: ["Let", "us", "take", "a", "short", "break", "now."] },
+
+      { lvl: "Trung bình", q: "By the time you arrive, we ___ the slides.", opts: ["will have finished", "finish", "finished", "are finishing"], ans: 0, words: ["We", "will", "have", "finished", "before", "noon."] },
+      { lvl: "Trung bình", q: "If I ___ more time, I would join the club.", opts: ["had", "have", "will have", "am having"], ans: 0, words: ["If", "I", "had", "time,", "I", "would", "help."] },
+      { lvl: "Trung bình", q: "She acts as if she ___ everything.", opts: ["knew", "knows", "will know", "knowing"], ans: 0, words: ["She", "acts", "as", "if", "she", "knew", "it."] },
+      { lvl: "Trung bình", q: "He apologised ___ being late for the meeting.", opts: ["for", "to", "about", "of"], ans: 0, words: ["He", "apologised", "for", "arriving", "late", "today."] },
+      { lvl: "Trung bình", q: "Heavy rain prevented us from ___ early.", opts: ["leaving", "leave", "to leave", "left"], ans: 0, words: ["Heavy", "rain", "prevented", "us", "from", "leaving."] },
+      { lvl: "Trung bình", q: "Neither Lan nor her friends ___ sure.", opts: ["are", "is", "was", "be"], ans: 0, words: ["Neither", "Lan", "nor", "Nam", "is", "ready", "yet."] },
+      { lvl: "Trung bình", q: "Each of the participants ___ a certificate.", opts: ["receives", "receive", "are receiving", "have received"], ans: 0, words: ["Each", "member", "receives", "a", "clear", "role."] },
+      { lvl: "Trung bình", q: "I'd rather you ___ me the truth now.", opts: ["told", "tell", "telling", "will tell"], ans: 0, words: ["I", "would", "rather", "you", "told", "me", "now."] },
+      { lvl: "Trung bình", q: "It's high time we ___ a clear plan.", opts: ["made", "make", "making", "will make"], ans: 0, words: ["It", "is", "time", "we", "made", "a", "plan."] },
+      { lvl: "Trung bình", q: "The more you practice, the ___ you become.", opts: ["more fluent", "fluenter", "most fluent", "fluent"], ans: 0, words: ["The", "more", "you", "read,", "the", "faster", "you", "learn."] },
+      { lvl: "Trung bình", q: "She was accused ___ leaking the draft.", opts: ["of", "for", "with", "about"], ans: 0, words: ["Nobody", "accused", "him", "of", "hiding", "facts."] },
+      { lvl: "Trung bình", q: "We succeeded ___ solving the bug on time.", opts: ["in", "on", "at", "for"], ans: 0, words: ["We", "succeeded", "in", "finishing", "on", "time."] },
+      { lvl: "Trung bình", q: "Having ___ the instructions, he started.", opts: ["read", "reading", "reads", "to read"], ans: 0, words: ["Having", "read", "the", "guide,", "he", "started."] },
+      { lvl: "Trung bình", q: "The team ___ idea won cheered loudly.", opts: ["whose", "which", "who", "whom"], ans: 0, words: ["The", "team", "whose", "idea", "won", "cheered."] },
+      { lvl: "Trung bình", q: "Despite ___ tired, they kept revising.", opts: ["feeling", "feel", "felt", "to feel"], ans: 0, words: ["Despite", "feeling", "tired,", "they", "kept", "going."] },
+      { lvl: "Trung bình", q: "Although it ___ heavily, the game went on.", opts: ["rained", "raining", "rain", "was rain"], ans: 0, words: ["Although", "it", "rained,", "they", "finished", "strong."] },
+      { lvl: "Trung bình", q: "He asked me where I ___ my notes.", opts: ["had kept", "keep", "am keeping", "will keep"], ans: 0, words: ["He", "asked", "where", "I", "had", "kept", "it."] },
+      { lvl: "Trung bình", q: "This software is capable ___ offline use.", opts: ["of", "for", "to", "with"], ans: 0, words: ["This", "app", "is", "capable", "of", "offline", "use."] },
+      { lvl: "Trung bình", q: "She is used ___ waking up at 5:30 AM.", opts: ["to", "for", "with", "at"], ans: 0, words: ["She", "is", "used", "to", "waking", "up", "early."] },
+      { lvl: "Trung bình", q: "We must ___ up with a better idea.", opts: ["come", "go", "take", "bring"], ans: 0, words: ["We", "must", "come", "up", "with", "ideas."] },
+
+      { lvl: "Khó", q: "Had I known earlier, I ___ differently.", opts: ["would have acted", "will act", "act", "am acting"], ans: 0, words: ["Had", "I", "known,", "I", "would", "have", "acted."] },
+      { lvl: "Khó", q: "Not only ___ fast, but she also writes cleanly.", opts: ["does she type", "she types", "did she typed", "she type"], ans: 0, words: ["Not", "only", "does", "she", "speak,", "she", "writes."] },
+      { lvl: "Khó", q: "Rarely ___ such a clear explanation.", opts: ["have I heard", "I have heard", "did I heard", "I heard"], ans: 0, words: ["Rarely", "have", "we", "seen", "such", "focus."] },
+      { lvl: "Khó", q: "Seldom ___ missed a single deadline.", opts: ["has he", "he has", "does he missed", "he missed"], ans: 0, words: ["Seldom", "has", "she", "missed", "a", "deadline."] },
+      { lvl: "Khó", q: "No sooner had we started ___ the bell rang.", opts: ["than", "when", "then", "while"], ans: 0, words: ["No", "sooner", "had", "we", "begun", "than", "it", "rang."] },
+      { lvl: "Khó", q: "Hardly had he sat down ___ the phone rang.", opts: ["when", "than", "which", "so"], ans: 0, words: ["Hardly", "had", "he", "sat", "when", "it", "rang."] },
+      { lvl: "Khó", q: "Were I in your shoes, I ___ that offer.", opts: ["would accept", "accept", "will accept", "accepted"], ans: 0, words: ["Were", "I", "there,", "I", "would", "agree", "now."] },
+      { lvl: "Khó", q: "Little ___ she realize what was coming next.", opts: ["did", "does", "was", "has"], ans: 0, words: ["Little", "did", "they", "know", "what", "awaited."] },
+      { lvl: "Khó", q: "Only after checking twice ___ submit it.", opts: ["did we", "we did", "we were", "had we"], ans: 0, words: ["Only", "then", "did", "we", "submit", "the", "file."] },
+      { lvl: "Khó", q: "If they ___ the plan, they wouldn't have lost.", opts: ["had followed", "followed", "follow", "would follow"], ans: 0, words: ["If", "they", "had", "listened,", "they", "would", "win."] },
+      { lvl: "Khó", q: "He insisted on ___ the final test himself.", opts: ["taking", "take", "to take", "taken"], ans: 0, words: ["He", "insisted", "on", "doing", "it", "himself."] },
+      { lvl: "Khó", q: "The proposal, ___ rejected at first, passed.", opts: ["though", "despite", "in spite", "whereas"], ans: 0, words: ["Though", "tough,", "the", "task", "was", "completed."] },
+      { lvl: "Khó", q: "It is essential that every member ___ on time.", opts: ["arrive", "arrives", "arrived", "arriving"], ans: 0, words: ["It", "is", "vital", "that", "she", "arrive", "early."] },
+      { lvl: "Khó", q: "She refrained ___ making a hasty remark.", opts: ["from", "of", "with", "to"], ans: 0, words: ["He", "refrained", "from", "making", "any", "noise."] },
+      { lvl: "Khó", q: "All ___ glitters is not gold.", opts: ["that", "what", "who", "whom"], ans: 0, words: ["All", "that", "matters", "is", "steady", "effort."] },
+      { lvl: "Khó", q: "By next month, they ___ on this for a year.", opts: ["will have worked", "work", "worked", "are working"], ans: 0, words: ["By", "May,", "we", "will", "have", "finished", "it."] },
+      { lvl: "Khó", q: "He is far ___ likely to win the round.", opts: ["more", "most", "much", "very"], ans: 0, words: ["She", "is", "far", "more", "prepared", "than", "me."] },
+      { lvl: "Khó", q: "They blamed the delay ___ a sudden outage.", opts: ["on", "for", "at", "with"], ans: 0, words: ["They", "blamed", "the", "lag", "on", "network", "loss."] },
+      { lvl: "Khó", q: "So complex ___ the issue that few solved it.", opts: ["was", "were", "did", "is"], ans: 0, words: ["So", "clear", "was", "her", "point", "that", "all", "agreed."] },
+      { lvl: "Khó", q: "Without your support, we ___ through this.", opts: ["couldn't have gotten", "can't get", "won't get", "didn't get"], ans: 0, words: ["Without", "help,", "we", "could", "not", "finish", "early."] }
+    ];
+
+    // 4 Trò chơi (0..3) + 3 Mục học tập (4..6)
+    const ALL_MODES = [
+      { id: 0, group: "game", name: "⚡ Tia chớp" },
+      { id: 1, group: "game", name: "💣 Gỡ bom" },
+      { id: 2, group: "game", name: "🚀 Đua tên lửa" },
+      { id: 3, group: "game", name: "🎧 Bắt sóng" },
+      { id: 4, group: "study", name: "🃏 Flashcard" },
+      { id: 5, group: "study", name: "📝 Ngữ pháp" },
+      { id: 6, group: "study", name: "🧩 Sắp xếp câu" }
+    ];
+
+    let state = {
+      score: 0,
+      combo: 1,
+      lives: 5,
+      mode: 0,
+      idx: [0, 0, 0, 0, 0, 0, 0],
+      done: [false, false, false, false, false, false, false],
+      fcFlipped: false,
+      locked: false
+    };
+
+    let currentChoices = [];
+    let pickedWords = [];
+    let rushInterval = null;
+    let rushPct = 100;
+    let shuffleInterval = null;
+
+    function stopLoops() {
+      if (rushInterval) { clearInterval(rushInterval); rushInterval = null; }
+      if (shuffleInterval) { clearInterval(shuffleInterval); shuffleInterval = null; }
+    }
+
+    function enterApp() {
+      getAudioCtx();
+      pickEnglishVoice();
+      document.getElementById("splash").style.display = "none";
+      document.getElementById("app").classList.add("active");
+      renderAll();
+    }
+
+    function resetAll() {
+      stopLoops();
+      state = {
+        score: 0,
+        combo: 1,
+        lives: 5,
+        mode: 0,
+        idx: [0, 0, 0, 0, 0, 0, 0],
+        done: [false, false, false, false, false, false, false],
+        fcFlipped: false,
+        locked: false
+      };
+      renderAll();
+    }
+
+    function switchMode(m) {
+      stopLoops();
+      state.mode = m;
+      state.locked = false;
+      renderAll();
+    }
+
+    function makeVocabChoices(target) {
+      const others = VOCAB_60.filter(x => x.en !== target.en);
+      const picked = [...others].sort(() => Math.random() - 0.5).slice(0, 3);
+      return [target, ...picked].sort(() => Math.random() - 0.5);
+    }
+
+    function renderHudAndModes() {
+      const m = state.mode;
+      const curCount = state.done[m] ? 60 : state.idx[m];
+      document.getElementById("hudScore").textContent = state.score;
+      document.getElementById("hudCombo").textContent = state.combo;
+      document.getElementById("hudLives").textContent = state.lives;
+      document.getElementById("hudNum").textContent = curCount;
+
+      const gBar = document.getElementById("gamesBar");
+      const sBar = document.getElementById("studyBar");
+      gBar.innerHTML = "";
+      sBar.innerHTML = "";
+
+      ALL_MODES.forEach(item => {
+        const btn = document.createElement("button");
+        const isDone = state.done[item.id];
+        const isActive = m === item.id;
+        const c = isDone ? 60 : state.idx[item.id];
+        btn.className = "mode-btn" + (isActive ? " active" : "") + (isDone ? " done" : "");
+        btn.textContent = (isDone ? "✓ " : "") + `${item.name} (${c}/60)`;
+        btn.onclick = () => switchMode(item.id);
+        if (item.group === "game") gBar.appendChild(btn);
+        else sBar.appendChild(btn);
+      });
+    }
+
+    function triggerShake() {
+      const card = document.getElementById("card");
+      if (!card) return;
+      card.classList.remove("shake");
+      void card.offsetWidth;
+      card.classList.add("shake");
+    }
+
+    function renderAll() {
+      stopLoops();
+      renderHudAndModes();
+      const card = document.getElementById("card");
+      const m = state.mode;
+      state.locked = false;
+
+      if (state.done[m]) {
+        const nextM = [0, 1, 2, 3, 4, 5, 6].find(i => !state.done[i]);
+        const nextBtn = nextM !== undefined
+          ? `<button class="btn" onclick="switchMode(${nextM})">Sang mục tiếp theo →</button>`
+          : "";
+        card.innerHTML = `
+          <div class="done-screen">
+            <div class="meaning-big">60 / 60</div>
+            <div class="done-pts">⭐ ${state.score}</div>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              ${nextBtn}
+              <button class="btn btn-soft" onclick="resetAll()">Chơi lại</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const qNum = state.idx[m];
+      const pct = Math.round(((qNum + 1) / 60) * 100);
+
+      if (m === 0) {
+        // TRÒ 1: XẠ THỦ TIA CHỚP (bia đảo vị trí + đồng hồ)
+        const item = VOCAB_60[qNum];
+        currentChoices = makeVocabChoices(item);
+        rushPct = 100;
+
+        card.innerHTML = `
+          <div class="head-row">
+            <div class="title">⚡ Tia chớp · ${item.lvl}</div>
+            <div class="badge">${qNum + 1}/60</div>
+          </div>
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+          <div class="rush-meter-wrap"><div class="rush-meter" id="rushBar" style="width:100%"></div></div>
+          <div class="target-banner">
+            <div class="meaning-big">${item.vi}</div>
+            <div class="hint-sub">${item.joke}</div>
+            <div style="margin-top:10px;">
+              <button class="btn btn-sound" onclick="speakEn('${item.en}')">🔊 Nghe từ</button>
+            </div>
+          </div>
+          <div class="arena-box">
+            <div class="arena-top">
+              <span>🎯 x${state.combo}</span>
+              <span id="clockText">6.5s</span>
+            </div>
+            <div class="bolt-grid" id="boltGrid"></div>
+          </div>
+          <div class="feedback" id="msg"></div>
+        `;
+
+        const paint = () => {
+          const g = document.getElementById("boltGrid");
+          if (!g || state.locked) return;
+          g.innerHTML = currentChoices.map((c, i) => `
+            <button class="bolt-btn" id="b0_${i}" onclick="hitGame0(${i})">⚡ ${c.en}</button>
+          `).join("");
+        };
+        paint();
+
+        shuffleInterval = setInterval(() => {
+          if (state.locked) return;
+          currentChoices = [...currentChoices].sort(() => Math.random() - 0.5);
+          paint();
+        }, 1650);
+
+        const step = qNum < 20 ? 1.5 : qNum < 40 ? 1.95 : 2.45;
+        rushInterval = setInterval(() => {
+          if (state.locked) return;
+          rushPct -= step;
+          const bar = document.getElementById("rushBar");
+          const clk = document.getElementById("clockText");
+          if (bar) bar.style.width = Math.max(0, rushPct) + "%";
+          if (clk) clk.textContent = Math.max(0, rushPct / 15.5).toFixed(1) + "s";
+          if (rushPct <= 0) onWrongOrTimeout(`⏱ ${item.en} = ${item.vi}`);
+        }, 100);
+      } else if (m === 1) {
+        // TRÒ 2: GỠ BOM HẸN GIỜ
+        const item = VOCAB_60[qNum];
+        currentChoices = makeVocabChoices(item);
+        rushPct = 100;
+
+        card.innerHTML = `
+          <div class="head-row">
+            <div class="title">💣 Gỡ bom · ${item.lvl}</div>
+            <div class="badge">${qNum + 1}/60</div>
+          </div>
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+          <div class="rush-meter-wrap"><div class="rush-meter" id="rushBar" style="width:100%"></div></div>
+          <div class="bomb-box">
+            <div class="arena-top" style="color:#fda4af;">
+              <span>💣 ${item.vi}</span>
+              <span id="clockText">7.0s</span>
+            </div>
+            <div class="hint-sub" style="margin-bottom:12px;">${item.joke}</div>
+            <button class="btn btn-sound" onclick="speakEn('${item.en}')">🔊 Nghe từ</button>
+          </div>
+          <div class="opts">
+            ${currentChoices.map((c, i) => `
+              <button class="wire-btn" id="b1_${i}" onclick="hitGame1(${i})">🧨 ${c.en}</button>
+            `).join("")}
+          </div>
+          <div class="feedback" id="msg"></div>
+        `;
+
+        const step = qNum < 20 ? 1.4 : qNum < 40 ? 1.85 : 2.3;
+        rushInterval = setInterval(() => {
+          if (state.locked) return;
+          rushPct -= step;
+          const bar = document.getElementById("rushBar");
+          const clk = document.getElementById("clockText");
+          if (bar) bar.style.width = Math.max(0, rushPct) + "%";
+          if (clk) clk.textContent = Math.max(0, rushPct / 14.2).toFixed(1) + "s";
+          if (rushPct <= 0) onWrongOrTimeout(`💥 ${item.en} = ${item.vi}`);
+        }, 100);
+      } else if (m === 2) {
+        // TRÒ 3: ĐUA TÊN LỬA
+        const item = VOCAB_60[qNum];
+        currentChoices = makeVocabChoices(item);
+        const shipLeft = Math.min(82, Math.round((qNum / 60) * 82));
+
+        card.innerHTML = `
+          <div class="head-row">
+            <div class="title">🚀 Đua tên lửa · ${item.lvl}</div>
+            <div class="badge">${qNum + 1}/60</div>
+          </div>
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+          <div class="space-track">
+            <div class="rocket-ship" style="left:${shipLeft}%;">🚀</div>
+            <div class="finish-flag">🪐</div>
+          </div>
+          <div class="target-banner">
+            <div class="meaning-big">${item.vi}</div>
+            <div class="hint-sub">${item.joke}</div>
+            <div style="margin-top:10px;">
+              <button class="btn btn-sound" onclick="speakEn('${item.en}')">🔊 Nghe từ</button>
+            </div>
+          </div>
+          <div class="opts">
+            ${currentChoices.map((c, i) => `
+              <button class="opt" id="b2_${i}" onclick="hitGame2(${i})">🚀 ${c.en}</button>
+            `).join("")}
+          </div>
+          <div class="feedback" id="msg"></div>
+        `;
+      } else if (m === 3) {
+        // TRÒ 4: BẮT SÓNG ÂM THANH
+        const item = VOCAB_60[qNum];
+        currentChoices = makeVocabChoices(item);
+        rushPct = 100;
+
+        card.innerHTML = `
+          <div class="head-row">
+            <div class="title">🎧 Bắt sóng · ${item.lvl}</div>
+            <div class="badge">${qNum + 1}/60</div>
+          </div>
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+          <div class="rush-meter-wrap"><div class="rush-meter" id="rushBar" style="width:100%"></div></div>
+          <div class="wave-panel">
+            <div>
+              <div style="font-weight:900; font-size:1.1rem; color:#6ee7b7;">📡 FM ${(92 + (qNum % 15) * 0.7).toFixed(1)} MHz</div>
+              <div class="hint-sub" style="margin-top:4px;">${item.joke}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div class="bars">
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                <div class="bar"></div><div class="bar"></div>
+              </div>
+              <button class="btn btn-sound" onclick="speakEn('${item.en}')">🔊 Phát lại</button>
+            </div>
+          </div>
+          <div class="opts">
+            ${currentChoices.map((c, i) => `
+              <button class="opt" id="b3_${i}" onclick="hitGame3(${i})">🎧 ${c.en} — ${c.vi}</button>
+            `).join("")}
+          </div>
+          <div class="feedback" id="msg"></div>
+        `;
+        speakEn(item.en);
+
+        const step = qNum < 20 ? 1.25 : qNum < 40 ? 1.65 : 2.1;
+        rushInterval = setInterval(() => {
+          if (state.locked) return;
+          rushPct -= step;
+          const bar = document.getElementById("rushBar");
+          if (bar) bar.style.width = Math.max(0, rushPct) + "%";
+          if (rushPct <= 0) onWrongOrTimeout(`📡 ${item.en} = ${item.vi}`);
+        }, 100);
+      } else if (m === 4) {
+        // MỤC 5: FLASHCARD (giữ nguyên)
+        const item = VOCAB_60[qNum];
+        card.innerHTML = `
+          <div class="head-row">
+            <div class="title">🃏 Flashcard · ${item.lvl}</div>
+            <div class="badge">${qNum + 1}/60</div>
+          </div>
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+          <div class="flash-card ${state.fcFlipped ? "flipped" : ""}" onclick="flipFlash()">
+            <div class="fc-word">${item.en}</div>
+            <div class="fc-ipa">${item.ipa}</div>
+            <div class="hint-sub">${item.joke}</div>
+            ${state.fcFlipped ? `<div class="fc-meaning">${item.vi}</div>` : ""}
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-sound" onclick="speakEn('${item.en}')">🔊 Nghe phát âm</button>
+            <button class="btn btn-soft" onclick="flipFlash()">Lật thẻ</button>
+            <button class="btn btn-soft" onclick="prevFlash()">Thẻ trước</button>
+            <button class="btn" onclick="nextFlash()">Thẻ tiếp theo →</button>
+          </div>
+        `;
+        speakEn(item.en);
+      } else if (m === 5) {
+        // MỤC 6: NGỮ PHÁP (giữ nguyên)
+        const gItem = GRAMMAR_60[qNum];
+        const rightAns = gItem.opts[gItem.ans];
+        currentChoices = [...gItem.opts].sort(() => Math.random() - 0.5);
+        card.innerHTML = `
+          <div class="head-row">
+            <div class="title">📝 Ngữ pháp · ${gItem.lvl}</div>
+            <div class="badge">${qNum + 1}/60</div>
+          </div>
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+          <div class="target-banner">
+            <div class="meaning-big" style="font-size:1.35rem;">${gItem.q}</div>
+            <div style="margin-top:10px;">
+              <button class="btn btn-sound" onclick="speakEn('${gItem.words.join(" ").replace(/'/g, "\\'")}')">🔊 Nghe câu chuẩn</button>
+            </div>
+          </div>
+          <div class="opts">
+            ${currentChoices.map((op, i) => `
+              <button class="opt" id="gopt_${i}" onclick="hitGrammarOpt(${i}, '${rightAns.replace(/'/g, "\\'")}')">${op}</button>
+            `).join("")}
+          </div>
+          <div class="feedback" id="msg"></div>
+        `;
+      } else {
+        // MỤC 7: SẮP XẾP CÂU (giữ nguyên)
+        const gItem = GRAMMAR_60[qNum];
+        pickedWords = [];
+        const shuffled = [...gItem.words].sort(() => Math.random() - 0.5);
+        card.innerHTML = `
+          <div class="head-row">
+            <div class="title">🧩 Sắp xếp câu · ${gItem.lvl}</div>
+            <div class="badge">${qNum + 1}/60</div>
+          </div>
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+          <div class="target-banner">
+            <div class="meaning-big" style="font-size:1.3rem;">${gItem.words.length} từ</div>
+            <div style="margin-top:10px;">
+              <button class="btn btn-sound" onclick="speakEn('${gItem.words.join(" ").replace(/'/g, "\\'")}')">🔊 Nghe câu mẫu</button>
+            </div>
+          </div>
+          <div class="sent-slot" id="sentSlot"></div>
+          <div class="chip-row">
+            ${shuffled.map(w => `
+              <button class="chip" onclick="pickGrammarWord('${w.replace(/'/g, "\\'")}', this)">${w}</button>
+            `).join("")}
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" onclick="submitGrammarOrder()">Kiểm tra</button>
+            <button class="btn btn-soft" onclick="renderAll()">Xóa lại</button>
+          </div>
+          <div class="feedback" id="msg"></div>
+        `;
+      }
+    }
+
+    function flipFlash() {
+      sfx.flip();
+      state.fcFlipped = !state.fcFlipped;
+      renderAll();
+    }
+
+    function nextFlash() {
+      state.fcFlipped = false;
+      if (state.idx[4] + 1 < 60) {
+        state.idx[4] += 1;
+        state.score += 5;
+        renderAll();
+      } else {
+        state.idx[4] = 60;
+        state.done[4] = true;
+        sfx.clearMode();
+        const nextM = [0, 1, 2, 3, 5, 6].find(i => !state.done[i]);
+        if (nextM !== undefined) state.mode = nextM;
+        renderAll();
+      }
+    }
+
+    function prevFlash() {
+      state.fcFlipped = false;
+      if (state.idx[4] > 0) {
+        state.idx[4] -= 1;
+        renderAll();
+      }
+    }
+
+    function onCorrect(basePts, textOut, soundKind) {
+      stopLoops();
+      state.locked = true;
+      const gained = basePts * state.combo;
+      state.score += gained;
+      state.combo = Math.min(state.combo + 1, 8);
+      renderHudAndModes();
+
+      if (soundKind === "zap") sfx.zap();
+      else if (soundKind === "defuse") sfx.defuse();
+      else if (soundKind === "rocket") sfx.rocketBoost();
+      else sfx.radarHit();
+
+      const msg = document.getElementById("msg");
+      if (msg) {
+        msg.className = "feedback ok";
+        msg.textContent = `+${gained} · ${textOut}`;
+      }
+
+      const m = state.mode;
+      setTimeout(() => {
+        if (state.idx[m] + 1 < 60) {
+          state.idx[m] += 1;
+          renderAll();
+        } else {
+          state.idx[m] = 60;
+          state.done[m] = true;
+          sfx.clearMode();
+          const nextM = [0, 1, 2, 3, 4, 5, 6].find(i => !state.done[i]);
+          if (nextM !== undefined) state.mode = nextM;
+          renderAll();
+        }
+      }, 680);
+    }
+
+    function onWrongOrTimeout(errText) {
+      stopLoops();
+      state.locked = true;
+      state.combo = 1;
+      state.lives = Math.max(0, state.lives - 1);
+      if (state.lives === 0) state.lives = 5;
+      renderHudAndModes();
+      sfx.hurt();
+      triggerShake();
+
+      const msg = document.getElementById("msg");
+      if (msg) {
+        msg.className = "feedback err";
+        msg.textContent = errText;
+      }
+
+      const m = state.mode;
+      setTimeout(() => {
+        if (state.idx[m] + 1 < 60) {
+          state.idx[m] += 1;
+          renderAll();
+        } else {
+          state.idx[m] = 60;
+          state.done[m] = true;
+          const nextM = [0, 1, 2, 3, 4, 5, 6].find(i => !state.done[i]);
+          if (nextM !== undefined) state.mode = nextM;
+          renderAll();
+        }
+      }, 780);
+    }
+
+    function hitGame0(i) {
+      if (state.locked) return;
+      const target = VOCAB_60[state.idx[0]];
+      const picked = currentChoices[i];
+      const btn = document.getElementById("b0_" + i);
+      if (picked.en === target.en) {
+        if (btn) btn.classList.add("correct");
+        speakEn(target.en);
+        onCorrect(15, `${target.en} (${target.ipa})`, "zap");
+      } else {
+        if (btn) btn.classList.add("wrong");
+        onWrongOrTimeout(`✗ ${picked.en} · Đáp án: ${target.en}`);
+      }
+    }
+
+    function hitGame1(i) {
+      if (state.locked) return;
+      const target = VOCAB_60[state.idx[1]];
+      const picked = currentChoices[i];
+      const btn = document.getElementById("b1_" + i);
+      if (picked.en === target.en) {
+        if (btn) btn.classList.add("correct");
+        speakEn(target.en);
+        onCorrect(15, `${target.en} = ${target.vi}`, "defuse");
+      } else {
+        if (btn) btn.classList.add("wrong");
+        onWrongOrTimeout(`💥 ${picked.en} · Đáp án: ${target.en}`);
+      }
+    }
+
+    function hitGame2(i) {
+      if (state.locked) return;
+      const target = VOCAB_60[state.idx[2]];
+      const picked = currentChoices[i];
+      const btn = document.getElementById("b2_" + i);
+      if (picked.en === target.en) {
+        if (btn) btn.classList.add("correct");
+        speakEn(target.en);
+        onCorrect(15, `${target.en} (${target.ipa})`, "rocket");
+      } else {
+        if (btn) btn.classList.add("wrong");
+        onWrongOrTimeout(`✗ ${picked.en} · Đáp án: ${target.en}`);
+      }
+    }
+
+    function hitGame3(i) {
+      if (state.locked) return;
+      const target = VOCAB_60[state.idx[3]];
+      const picked = currentChoices[i];
+      const btn = document.getElementById("b3_" + i);
+      if (picked.en === target.en) {
+        if (btn) btn.classList.add("correct");
+        speakEn(target.en);
+        onCorrect(18, `${target.en} = ${target.vi}`, "radar");
+      } else {
+        if (btn) btn.classList.add("wrong");
+        onWrongOrTimeout(`✗ ${picked.en} · Đáp án: ${target.en}`);
+      }
+    }
+
+    function hitGrammarOpt(i, rightAns) {
+      if (state.locked) return;
+      const gItem = GRAMMAR_60[state.idx[5]];
+      const picked = currentChoices[i];
+      const btn = document.getElementById("gopt_" + i);
+      if (picked === rightAns) {
+        if (btn) btn.classList.add("correct");
+        speakEn(gItem.words.join(" "));
+        onCorrect(15, picked, "radar");
+      } else {
+        if (btn) btn.classList.add("wrong");
+        onWrongOrTimeout(`✗ ${picked} · Đáp án: ${rightAns}`);
+      }
+    }
+
+    function pickGrammarWord(word, btn) {
+      if (state.locked) return;
+      btn.disabled = true;
+      pickedWords.push(word);
+      playTone(540 + pickedWords.length * 45, 0.06, "sine", 0, 0.1);
+      const slot = document.getElementById("sentSlot");
+      if (slot) slot.textContent = pickedWords.join(" ");
+    }
+
+    function submitGrammarOrder() {
+      if (state.locked) return;
+      const gItem = GRAMMAR_60[state.idx[6]];
+      const targetStr = gItem.words.join(" ").toLowerCase();
+      const guessStr = pickedWords.join(" ").toLowerCase();
+      if (guessStr === targetStr) {
+        speakEn(gItem.words.join(" "));
+        onCorrect(20, gItem.words.join(" "), "rocket");
+      } else {
+        onWrongOrTimeout(`✗ ${pickedWords.join(" ") || "..."} · ${gItem.words.join(" ")}`);
+      }
+    }
+  </script>
+</body>
+</html>
